@@ -126,8 +126,8 @@ window.ACRONYM_DATA = {
       {
         "id": "ac-0012",
         "q": "SAN",
-        "a": "Subject Alternative Name",
-        "detail": "An X.509 certificate extension that lists additional identification information, allowing one certificate to support many different domains.",
+        "a": "Subject Alternative Name / Storage Area Network",
+        "detail": "An X.509 certificate extension that lists additional identification information, allowing one certificate to support many different domains. Also: Storage Area Network - a high-speed network that provides block-level storage to servers, commonly used in enterprise data centers.",
         "page": "16"
       },
       {
@@ -1103,8 +1103,8 @@ window.ACRONYM_DATA = {
       {
         "id": "ac-0113",
         "q": "MAC",
-        "a": "Mandatory Access Control",
-        "detail": "The OS limits operations based on security clearance labels (confidential, secret, top secret). The administrator decides; users can't change it.",
+        "a": "Mandatory Access Control / Media Access Control",
+        "detail": "The OS limits operations based on security clearance labels (confidential, secret, top secret). The administrator decides; users can't change it. Also: Media Access Control - the data-link layer addressing used by Ethernet and Wi-Fi devices, commonly used for local network delivery, device identification, and filtering.",
         "page": "77"
       },
       {
@@ -1360,8 +1360,8 @@ window.ACRONYM_DATA = {
       {
         "id": "ac-0142",
         "q": "BPA",
-        "a": "Business Partners Agreement",
-        "detail": "An agreement for going into business together - owner stake, financial contract, decision-making, and contingencies like disaster recovery.",
+        "a": "Business Partners Agreement / Business Process Analysis",
+        "detail": "An agreement for going into business together - owner stake, financial contract, decision-making, and contingencies like disaster recovery. Also: Business Process Analysis - a structured review of how a business process works and how it can improve, commonly used to identify process risks, controls, and inefficiencies.",
         "page": "91"
       }
     ]

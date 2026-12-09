@@ -1398,5 +1398,1048 @@ window.ACRONYM_DATA = {
         "page": "93"
       }
     ]
+  },
+  "Additional Acronyms": {
+    "domain": "Additional Acronyms",
+    "cards": [
+      {
+        "id": "ac-0146",
+        "q": "AES",
+        "a": "Advanced Encryption Standard",
+        "detail": "A symmetric block-cipher standard for protecting data using the same secret key to encrypt and decrypt. Commonly used for full-disk encryption, Wi-Fi protection, VPNs, and encrypted files."
+      },
+      {
+        "id": "ac-0147",
+        "q": "AI",
+        "a": "Artificial Intelligence",
+        "detail": "Computer systems that perform tasks associated with human intelligence, including pattern recognition and decision support. Commonly used in detection tools, automation, content generation, and security analysis."
+      },
+      {
+        "id": "ac-0148",
+        "q": "AP",
+        "a": "Access Point",
+        "detail": "A network device that provides wireless clients access to a wired network. Commonly used to provide Wi-Fi connectivity."
+      },
+      {
+        "id": "ac-0149",
+        "q": "ASLR",
+        "a": "Address Space Layout Randomization",
+        "detail": "A memory-protection technique that randomizes where code and data are placed in memory. Commonly used to make memory-exploitation attacks less reliable."
+      },
+      {
+        "id": "ac-0150",
+        "q": "BCP",
+        "a": "Business Continuity Plan",
+        "detail": "A plan for maintaining or restoring critical business functions during disruption. Commonly used to guide continuity actions during outages or disasters."
+      },
+      {
+        "id": "ac-0151",
+        "q": "BIOS",
+        "a": "Basic Input/Output System",
+        "detail": "Firmware that initializes hardware and begins the boot process on older systems. Commonly used in legacy systems; modern systems generally use UEFI."
+      },
+      {
+        "id": "ac-0152",
+        "q": "BSSID",
+        "a": "Basic Service Set Identifier",
+        "detail": "The identifier for a specific wireless access point radio, usually its MAC address. Commonly used to distinguish Wi-Fi access points and troubleshoot wireless networks."
+      },
+      {
+        "id": "ac-0153",
+        "q": "CAPTCHA",
+        "a": "Completely Automated Public Turing test to tell Computers and Humans Apart",
+        "detail": "A challenge intended to distinguish human users from automated bots. Commonly used on login, registration, and web-form pages to reduce automated abuse."
+      },
+      {
+        "id": "ac-0154",
+        "q": "CASB",
+        "a": "Cloud Access Security Broker",
+        "detail": "A security control point between users and cloud services that provides visibility and policy enforcement. Commonly used to govern SaaS use, data protection, and shadow IT."
+      },
+      {
+        "id": "ac-0155",
+        "q": "CBC",
+        "a": "Cipher Block Chaining",
+        "detail": "A block-cipher mode that chains each plaintext block to the previous ciphertext block. Encountered in older encryption implementations; requires careful IV and integrity handling."
+      },
+      {
+        "id": "ac-0156",
+        "q": "CER",
+        "a": "Certificate Enrollment Request",
+        "detail": "A request file used to obtain a digital certificate from a certificate authority. Commonly used in PKI certificate enrollment workflows."
+      },
+      {
+        "id": "ac-0157",
+        "q": "CIRT",
+        "a": "Computer Incident Response Team",
+        "detail": "A team responsible for preparing for, responding to, and recovering from cybersecurity incidents. Commonly used for incident coordination, triage, containment, and lessons learned."
+      },
+      {
+        "id": "ac-0158",
+        "q": "CISO",
+        "a": "Chief Information Security Officer",
+        "detail": "The senior executive responsible for an organization's information-security program. Commonly used as the accountable security leadership role."
+      },
+      {
+        "id": "ac-0159",
+        "q": "CMS",
+        "a": "Content Management System",
+        "detail": "Software used to create, manage, and publish digital content. Commonly used for websites, portals, and intranets."
+      },
+      {
+        "id": "ac-0160",
+        "q": "CP",
+        "a": "Contingency Plan",
+        "detail": "A documented approach for responding to an interruption of operations or systems. Commonly used for IT service recovery and operational continuity."
+      },
+      {
+        "id": "ac-0161",
+        "q": "CSP",
+        "a": "Cloud Service Provider",
+        "detail": "A provider that delivers cloud computing services such as IaaS, PaaS, or SaaS. Commonly used when discussing cloud responsibility and service models."
+      },
+      {
+        "id": "ac-0162",
+        "q": "CTM",
+        "a": "Continuous Threat Monitoring",
+        "detail": "Ongoing collection and analysis of security signals to identify threats. Commonly used in SOC monitoring and detection programs."
+      },
+      {
+        "id": "ac-0163",
+        "q": "DHCP",
+        "a": "Dynamic Host Configuration Protocol",
+        "detail": "A protocol that automatically assigns IP configuration to network clients. Commonly used to provide IP addresses, gateways, DNS servers, and leases."
+      },
+      {
+        "id": "ac-0164",
+        "q": "DHE",
+        "a": "Diffie-Hellman Ephemeral",
+        "detail": "An ephemeral key-exchange method that provides forward secrecy when used correctly. Commonly used in modern TLS cipher suites."
+      },
+      {
+        "id": "ac-0165",
+        "q": "DMZ",
+        "a": "Demilitarized Zone",
+        "detail": "A separated network segment for systems that must be reachable from untrusted networks. Commonly used to host public-facing services such as web or mail gateways."
+      },
+      {
+        "id": "ac-0166",
+        "q": "DNS",
+        "a": "Domain Name System",
+        "detail": "A distributed service that translates domain names into IP addresses and other records. Commonly used for name resolution; also a target for spoofing and tunneling."
+      },
+      {
+        "id": "ac-0167",
+        "q": "DNSSEC",
+        "a": "Domain Name System Security Extensions",
+        "detail": "DNS extensions that add origin authentication and integrity protection to DNS data. Commonly used to reduce DNS spoofing and cache-poisoning risk."
+      },
+      {
+        "id": "ac-0168",
+        "q": "DRP",
+        "a": "Disaster Recovery Plan",
+        "detail": "A plan for restoring IT systems, data, and services after a disruptive event. Commonly used for recovery procedures, alternate sites, backups, and testing."
+      },
+      {
+        "id": "ac-0169",
+        "q": "DSA",
+        "a": "Digital Signature Algorithm",
+        "detail": "A public-key algorithm for creating and verifying digital signatures. Encountered in cryptographic systems; newer alternatives are often preferred."
+      },
+      {
+        "id": "ac-0170",
+        "q": "DSR",
+        "a": "Data Subject Request",
+        "detail": "A request by an individual to exercise privacy rights related to their personal data. Commonly used in privacy compliance workflows."
+      },
+      {
+        "id": "ac-0171",
+        "q": "ECB",
+        "a": "Electronic Codebook",
+        "detail": "A block-cipher mode that encrypts identical plaintext blocks into identical ciphertext blocks. Usually avoided because it can reveal patterns in data."
+      },
+      {
+        "id": "ac-0172",
+        "q": "ECC",
+        "a": "Elliptic Curve Cryptography",
+        "detail": "Public-key cryptography based on elliptic-curve mathematics. Commonly used for efficient key exchange, digital signatures, and mobile/embedded systems."
+      },
+      {
+        "id": "ac-0173",
+        "q": "ECDHE",
+        "a": "Elliptic Curve Diffie-Hellman Ephemeral",
+        "detail": "An ephemeral elliptic-curve key-exchange method that can provide forward secrecy. Commonly used in modern TLS connections."
+      },
+      {
+        "id": "ac-0174",
+        "q": "ECDSA",
+        "a": "Elliptic Curve Digital Signature Algorithm",
+        "detail": "A digital-signature algorithm that uses elliptic-curve cryptography. Commonly used in certificates, code signing, and cryptocurrency systems."
+      },
+      {
+        "id": "ac-0175",
+        "q": "EOS",
+        "a": "End of Support",
+        "detail": "The date or status after which a vendor no longer provides technical support or security updates. Commonly used to identify systems that require replacement, isolation, or compensating controls."
+      },
+      {
+        "id": "ac-0176",
+        "q": "ERP",
+        "a": "Enterprise Resource Planning",
+        "detail": "Business software that integrates core organizational processes such as finance, supply chain, and HR. Commonly used as a high-value enterprise application requiring strong access controls."
+      },
+      {
+        "id": "ac-0177",
+        "q": "ESN",
+        "a": "Electronic Serial Number",
+        "detail": "A unique identifier assigned to certain electronic or mobile devices. Commonly used for device inventory and mobile-service identification."
+      },
+      {
+        "id": "ac-0178",
+        "q": "FACL",
+        "a": "File System Access Control List",
+        "detail": "An ACL that controls permissions to files and directories. Commonly used to restrict read, write, execute, and modify access."
+      },
+      {
+        "id": "ac-0179",
+        "q": "FTP",
+        "a": "File Transfer Protocol",
+        "detail": "An older protocol for transferring files over a network. Commonly used in legacy environments; not secure unless protected by another mechanism."
+      },
+      {
+        "id": "ac-0180",
+        "q": "FTPS",
+        "a": "File Transfer Protocol Secure",
+        "detail": "FTP protected with TLS encryption. Commonly used when an organization needs a secured FTP-compatible file-transfer service."
+      },
+      {
+        "id": "ac-0181",
+        "q": "GCM",
+        "a": "Galois/Counter Mode",
+        "detail": "An authenticated-encryption mode that combines encryption with integrity protection. Commonly used with AES in modern TLS, VPN, and application protocols."
+      },
+      {
+        "id": "ac-0182",
+        "q": "GPO",
+        "a": "Group Policy Object",
+        "detail": "A Windows Active Directory collection of configuration and security settings. Commonly used to enforce passwords, hardening settings, scripts, and software policies."
+      },
+      {
+        "id": "ac-0183",
+        "q": "GPS",
+        "a": "Global Positioning System",
+        "detail": "A satellite-based system used to determine location and time. Commonly used in mobile devices; location data can be a privacy and tracking concern."
+      },
+      {
+        "id": "ac-0184",
+        "q": "GRC",
+        "a": "Governance, Risk, and Compliance",
+        "detail": "The organizational disciplines for directing security, managing risk, and meeting obligations. Commonly used to describe security program management and compliance work."
+      },
+      {
+        "id": "ac-0185",
+        "q": "GRE",
+        "a": "Generic Routing Encapsulation",
+        "detail": "A tunneling protocol that encapsulates packets inside other IP packets. Commonly used to create tunnels; often paired with IPsec for confidentiality."
+      },
+      {
+        "id": "ac-0186",
+        "q": "HDD",
+        "a": "Hard Disk Drive",
+        "detail": "A storage device that uses magnetic disks and moving parts. Commonly used in endpoints and servers; can require secure sanitization at disposal."
+      },
+      {
+        "id": "ac-0187",
+        "q": "HIDS",
+        "a": "Host-based Intrusion Detection System",
+        "detail": "An intrusion-detection tool that monitors activity on an individual host. Commonly used to detect suspicious processes, logs, and file changes."
+      },
+      {
+        "id": "ac-0188",
+        "q": "HMAC",
+        "a": "Hash-based Message Authentication Code",
+        "detail": "A keyed method that uses a hash function to provide message integrity and authenticity. Commonly used in APIs, authentication tokens, and secure protocol implementations."
+      },
+      {
+        "id": "ac-0189",
+        "q": "HOTP",
+        "a": "HMAC-based One-Time Password",
+        "detail": "A one-time password algorithm that creates codes from a shared secret and counter. Commonly used in hardware or software token-based MFA systems."
+      },
+      {
+        "id": "ac-0190",
+        "q": "HTML",
+        "a": "Hypertext Markup Language",
+        "detail": "The standard markup language used to structure web pages. Commonly used in web applications; unsafe input handling can contribute to XSS."
+      },
+      {
+        "id": "ac-0191",
+        "q": "HTTP",
+        "a": "Hypertext Transfer Protocol",
+        "detail": "An application protocol used to transfer web content. Commonly used for web traffic; it does not encrypt data by itself."
+      },
+      {
+        "id": "ac-0192",
+        "q": "HTTPS",
+        "a": "Hypertext Transfer Protocol Secure",
+        "detail": "HTTP carried over TLS to provide encryption and server authentication. Commonly used to protect web browsing, web APIs, and web application sessions."
+      },
+      {
+        "id": "ac-0193",
+        "q": "IaaS",
+        "a": "Infrastructure as a Service",
+        "detail": "A cloud model that provides virtualized compute, storage, and networking resources. Commonly used when customers manage operating systems and applications in cloud infrastructure."
+      },
+      {
+        "id": "ac-0194",
+        "q": "IaC",
+        "a": "Infrastructure as Code",
+        "detail": "The practice of defining and managing infrastructure through machine-readable code. Commonly used to automate cloud and infrastructure deployment; requires code and secret controls."
+      },
+      {
+        "id": "ac-0195",
+        "q": "ICMP",
+        "a": "Internet Control Message Protocol",
+        "detail": "A network-layer protocol used for diagnostics and error reporting. Commonly used by ping and traceroute; can be filtered to reduce abuse."
+      },
+      {
+        "id": "ac-0196",
+        "q": "IDE",
+        "a": "Integrated Development Environment",
+        "detail": "Software that provides tools for writing, testing, and debugging code. Commonly used by developers; extensions and other dependencies can create supply-chain risk."
+      },
+      {
+        "id": "ac-0197",
+        "q": "IDF",
+        "a": "Intermediate Distribution Frame",
+        "detail": "A telecommunications room that distributes network connections to a local area. Commonly used in building network infrastructure."
+      },
+      {
+        "id": "ac-0198",
+        "q": "IEEE",
+        "a": "Institute of Electrical and Electronics Engineers",
+        "detail": "A professional organization that publishes technical standards, including networking standards. Commonly used as the standards body behind technologies such as 802.1X and 802.11."
+      },
+      {
+        "id": "ac-0199",
+        "q": "IKE",
+        "a": "Internet Key Exchange",
+        "detail": "A protocol used to negotiate security associations and keys for IPsec. Commonly used when establishing IPsec VPN tunnels."
+      },
+      {
+        "id": "ac-0200",
+        "q": "IM",
+        "a": "Instant Messaging",
+        "detail": "Real-time text communication between users. Commonly used for collaboration; can be a vector for phishing and data leakage."
+      },
+      {
+        "id": "ac-0201",
+        "q": "IMAP",
+        "a": "Internet Message Access Protocol",
+        "detail": "An email protocol that keeps messages on the mail server for synchronized access. Commonly used by email clients that access mail from multiple devices."
+      },
+      {
+        "id": "ac-0202",
+        "q": "IP",
+        "a": "Internet Protocol",
+        "detail": "The network-layer protocol that addresses and routes packets across networks. Commonly used as the foundation of modern networking."
+      },
+      {
+        "id": "ac-0203",
+        "q": "IR",
+        "a": "Incident Response",
+        "detail": "The organized process of preparing for, detecting, containing, eradicating, and recovering from security incidents. Commonly used by SOC and incident-response teams."
+      },
+      {
+        "id": "ac-0204",
+        "q": "IRC",
+        "a": "Internet Relay Chat",
+        "detail": "A text-based chat protocol. Commonly encountered in legacy communications and malware command-and-control discussions."
+      },
+      {
+        "id": "ac-0205",
+        "q": "IRP",
+        "a": "Incident Response Plan",
+        "detail": "A documented plan that defines roles, actions, communication, and escalation for incidents. Commonly used to coordinate incident handling."
+      },
+      {
+        "id": "ac-0206",
+        "q": "ISA",
+        "a": "Interconnection Security Agreement",
+        "detail": "An agreement defining the security requirements for a connection between systems or organizations. Commonly used to document authorized system interconnections."
+      },
+      {
+        "id": "ac-0207",
+        "q": "ISP",
+        "a": "Internet Service Provider",
+        "detail": "An organization that provides connectivity to the Internet. Commonly used for public internet access, DNS, and upstream network services."
+      },
+      {
+        "id": "ac-0208",
+        "q": "IV",
+        "a": "Initialization Vector",
+        "detail": "A value used with certain encryption modes to ensure identical plaintext encrypts differently. Commonly used with block-cipher modes; it must meet the mode's uniqueness or randomness requirements."
+      },
+      {
+        "id": "ac-0209",
+        "q": "JIT",
+        "a": "Just-in-Time",
+        "detail": "A practice of granting access, resources, or privileges only when needed and for a limited time. Commonly used to reduce standing administrative privileges."
+      },
+      {
+        "id": "ac-0210",
+        "q": "JWT",
+        "a": "JSON Web Token",
+        "detail": "A compact, signed token format that carries claims between parties. Commonly used in web and API authentication/authorization."
+      },
+      {
+        "id": "ac-0211",
+        "q": "KDC",
+        "a": "Key Distribution Center",
+        "detail": "A service that issues tickets and session keys in Kerberos authentication. Commonly used in Active Directory Kerberos environments."
+      },
+      {
+        "id": "ac-0212",
+        "q": "KPI",
+        "a": "Key Performance Indicator",
+        "detail": "A measurable value used to assess performance against an objective. Commonly used to report security-program or operational performance."
+      },
+      {
+        "id": "ac-0213",
+        "q": "KRI",
+        "a": "Key Risk Indicator",
+        "detail": "A metric that signals a change in risk exposure. Commonly used to monitor emerging or increasing security risk."
+      },
+      {
+        "id": "ac-0214",
+        "q": "LAN",
+        "a": "Local Area Network",
+        "detail": "A network spanning a limited geographic area such as an office or building. Commonly used to connect enterprise users, servers, and network equipment locally."
+      },
+      {
+        "id": "ac-0215",
+        "q": "LEAP",
+        "a": "Lightweight Extensible Authentication Protocol",
+        "detail": "A Cisco wireless authentication method using a username and password. Encountered as a legacy Wi-Fi method; considered weak and generally avoided."
+      },
+      {
+        "id": "ac-0216",
+        "q": "LLM",
+        "a": "Large Language Model",
+        "detail": "A machine-learning model trained on large amounts of text to predict and generate language. Commonly used in generative AI; relevant to prompt injection and data-exposure risks."
+      },
+      {
+        "id": "ac-0217",
+        "q": "LUN",
+        "a": "Logical Unit Number",
+        "detail": "An identifier for a logical storage device exposed by a storage system. Commonly used in SAN storage configuration and access control."
+      },
+      {
+        "id": "ac-0218",
+        "q": "MAM",
+        "a": "Mobile Application Management",
+        "detail": "Management and security controls focused on applications and their data on mobile devices. Commonly used to protect work apps without managing the entire personal device."
+      },
+      {
+        "id": "ac-0219",
+        "q": "MAN",
+        "a": "Metropolitan Area Network",
+        "detail": "A network spanning a city or large campus area. Commonly used to connect multiple LANs across a metropolitan region."
+      },
+      {
+        "id": "ac-0220",
+        "q": "MDF",
+        "a": "Main Distribution Frame",
+        "detail": "The primary telecommunications room where external and internal network circuits converge. Commonly used in building network infrastructure."
+      },
+      {
+        "id": "ac-0221",
+        "q": "MFP",
+        "a": "Multifunction Printer",
+        "detail": "A device that combines printing, scanning, copying, and often faxing. Commonly used in offices; may store sensitive documents and require hardening."
+      },
+      {
+        "id": "ac-0222",
+        "q": "MITM",
+        "a": "Man-in-the-Middle",
+        "detail": "An attack in which an adversary intercepts or alters communications between parties. Commonly used to describe interception risks on insecure networks or protocols."
+      },
+      {
+        "id": "ac-0223",
+        "q": "MNO",
+        "a": "Mobile Network Operator",
+        "detail": "A company that operates a cellular network. Commonly used in mobile-service and SIM-related security discussions."
+      },
+      {
+        "id": "ac-0224",
+        "q": "MPLS",
+        "a": "Multiprotocol Label Switching",
+        "detail": "A routing technique that forwards traffic using labels rather than only IP lookups. Commonly used by providers to deliver private WAN services."
+      },
+      {
+        "id": "ac-0225",
+        "q": "MSCHAP",
+        "a": "Microsoft Challenge-Handshake Authentication Protocol",
+        "detail": "A Microsoft authentication protocol family using challenge-response mechanisms. Encountered in legacy VPN and wireless authentication contexts."
+      },
+      {
+        "id": "ac-0226",
+        "q": "MTTF",
+        "a": "Mean Time To Failure",
+        "detail": "The average expected time until failure for a non-repairable component. Commonly used for reliability planning and component lifecycle analysis."
+      },
+      {
+        "id": "ac-0227",
+        "q": "NAS",
+        "a": "Network Attached Storage",
+        "detail": "File-level storage connected to a network. Commonly used to provide shared file storage and backups."
+      },
+      {
+        "id": "ac-0228",
+        "q": "NFC",
+        "a": "Near Field Communication",
+        "detail": "A short-range wireless technology used for data exchange between nearby devices. Commonly used for contactless payments, badges, and device pairing."
+      },
+      {
+        "id": "ac-0229",
+        "q": "NIDS",
+        "a": "Network-based Intrusion Detection System",
+        "detail": "An IDS that monitors network traffic for suspicious activity. Commonly used at network choke points or taps."
+      },
+      {
+        "id": "ac-0230",
+        "q": "NIPS",
+        "a": "Network-based Intrusion Prevention System",
+        "detail": "An IPS that monitors and can block malicious traffic on a network. Commonly used inline at network boundaries or critical segments."
+      },
+      {
+        "id": "ac-0231",
+        "q": "NTP",
+        "a": "Network Time Protocol",
+        "detail": "A protocol used to synchronize device clocks over a network. Commonly used to keep logs, certificates, authentication, and incident timelines accurate."
+      },
+      {
+        "id": "ac-0232",
+        "q": "OIDC",
+        "a": "OpenID Connect",
+        "detail": "An identity layer built on OAuth 2.0 that provides authentication and identity claims. Commonly used for single sign-on to web and cloud applications."
+      },
+      {
+        "id": "ac-0233",
+        "q": "OS",
+        "a": "Operating System",
+        "detail": "The core software that manages hardware and provides services for applications. Commonly used on endpoints, servers, mobile devices, and embedded systems."
+      },
+      {
+        "id": "ac-0234",
+        "q": "OSPF",
+        "a": "Open Shortest Path First",
+        "detail": "A link-state interior routing protocol. Commonly used for dynamic routing inside enterprise networks."
+      },
+      {
+        "id": "ac-0235",
+        "q": "OT",
+        "a": "Operational Technology",
+        "detail": "Hardware and software that monitors or controls physical devices and industrial processes. Commonly used in manufacturing, utilities, transportation, and building-control environments."
+      },
+      {
+        "id": "ac-0236",
+        "q": "OTA",
+        "a": "Over-the-Air",
+        "detail": "Wireless delivery of updates or configuration to a device. Commonly used for mobile, IoT, vehicle, and firmware updates."
+      },
+      {
+        "id": "ac-0237",
+        "q": "OTG",
+        "a": "On-The-Go",
+        "detail": "A USB capability that lets a mobile device act as a host for USB peripherals. Commonly used when connecting phones or tablets to USB devices."
+      },
+      {
+        "id": "ac-0238",
+        "q": "P12",
+        "a": "PKCS #12",
+        "detail": "A file format that can store a private key, certificate, and certificate chain, usually password-protected. Commonly used to import or export personal certificates."
+      },
+      {
+        "id": "ac-0239",
+        "q": "P2P",
+        "a": "Peer-to-Peer",
+        "detail": "A model in which devices communicate directly and may act as both clients and servers. Commonly used in file-sharing; can create security and policy concerns."
+      },
+      {
+        "id": "ac-0240",
+        "q": "PaaS",
+        "a": "Platform as a Service",
+        "detail": "A cloud model that provides a managed application-development and deployment platform. Commonly used when customers deploy applications without managing underlying infrastructure."
+      },
+      {
+        "id": "ac-0241",
+        "q": "PAC",
+        "a": "Proxy Auto-Configuration",
+        "detail": "A file that tells clients which proxy server to use for a requested URL. Commonly used to automate web-proxy routing in enterprise networks."
+      },
+      {
+        "id": "ac-0242",
+        "q": "PAM",
+        "a": "Privileged Access Management",
+        "detail": "Controls and processes for securing elevated accounts, credentials, and sessions. Commonly used to limit, monitor, and audit administrator access."
+      },
+      {
+        "id": "ac-0243",
+        "q": "PAP",
+        "a": "Password Authentication Protocol",
+        "detail": "A legacy authentication protocol that sends passwords with weak protection. Encountered in older PPP connections; generally avoided."
+      },
+      {
+        "id": "ac-0244",
+        "q": "PAT",
+        "a": "Port Address Translation",
+        "detail": "A form of NAT that maps many private hosts to one public IP using different ports. Commonly used in home and enterprise internet gateways."
+      },
+      {
+        "id": "ac-0245",
+        "q": "PBKDF2",
+        "a": "Password-Based Key Derivation Function 2",
+        "detail": "A key-derivation function that applies repeated hashing to make password guessing more expensive. Commonly used to store password-derived keys more safely."
+      },
+      {
+        "id": "ac-0246",
+        "q": "PCAP",
+        "a": "Packet Capture",
+        "detail": "The collection of network packets for analysis, often stored in a capture file. Commonly used in troubleshooting, forensics, and network investigations."
+      },
+      {
+        "id": "ac-0247",
+        "q": "PE",
+        "a": "Portable Executable",
+        "detail": "The standard executable file format used by Windows. Commonly used in malware analysis and Windows application security."
+      },
+      {
+        "id": "ac-0248",
+        "q": "PEAP",
+        "a": "Protected Extensible Authentication Protocol",
+        "detail": "An EAP method that creates a protected TLS tunnel before authenticating the user. Commonly used for enterprise Wi-Fi authentication."
+      },
+      {
+        "id": "ac-0249",
+        "q": "PEM",
+        "a": "Privacy-Enhanced Mail",
+        "detail": "A Base64-encoded container format commonly used for certificates, keys, and CSRs. Commonly used for TLS certificates and keys on servers."
+      },
+      {
+        "id": "ac-0250",
+        "q": "PoC",
+        "a": "Proof of Concept",
+        "detail": "A demonstration that a concept, vulnerability, or exploit works. Commonly used in testing, security research, and validating remediation urgency."
+      },
+      {
+        "id": "ac-0251",
+        "q": "POP3",
+        "a": "Post Office Protocol version 3",
+        "detail": "An email protocol that downloads messages from a server to a client. Commonly used by legacy email clients; often less suitable for multi-device synchronization."
+      },
+      {
+        "id": "ac-0252",
+        "q": "POTS",
+        "a": "Plain Old Telephone Service",
+        "detail": "Traditional analog telephone service. Commonly used in legacy telephony, fax, alarm, and modem contexts."
+      },
+      {
+        "id": "ac-0253",
+        "q": "PPP",
+        "a": "Point-to-Point Protocol",
+        "detail": "A data-link protocol for direct network connections. Commonly used in legacy dial-up and some WAN connections."
+      },
+      {
+        "id": "ac-0254",
+        "q": "PTZ",
+        "a": "Pan-Tilt-Zoom",
+        "detail": "A camera capability that allows remote movement and zoom control. Commonly used in CCTV surveillance systems."
+      },
+      {
+        "id": "ac-0255",
+        "q": "RACI",
+        "a": "Responsible, Accountable, Consulted, and Informed",
+        "detail": "A responsibility-assignment matrix that clarifies who performs, owns, advises on, and receives information about a task. Commonly used to define roles in projects, security programs, and incident response."
+      },
+      {
+        "id": "ac-0256",
+        "q": "RAID",
+        "a": "Redundant Array of Independent Disks",
+        "detail": "A storage technique that combines multiple disks for redundancy, performance, or both. Commonly used to improve storage availability; it is not a backup."
+      },
+      {
+        "id": "ac-0257",
+        "q": "RAT",
+        "a": "Remote Access Trojan",
+        "detail": "Malware that gives an attacker remote control of a compromised system. Commonly used in espionage, persistence, and unauthorized remote access."
+      },
+      {
+        "id": "ac-0258",
+        "q": "RCE",
+        "a": "Remote Code Execution",
+        "detail": "A vulnerability or attack that lets an attacker run code on a remote system. Commonly used to describe severe application and service vulnerabilities."
+      },
+      {
+        "id": "ac-0259",
+        "q": "RFC",
+        "a": "Request for Comments",
+        "detail": "A publication series that documents Internet standards and technical specifications. Commonly used as a reference for network and protocol behavior."
+      },
+      {
+        "id": "ac-0260",
+        "q": "RFID",
+        "a": "Radio-Frequency Identification",
+        "detail": "A wireless technology that uses tags and readers to identify or track objects. Commonly used for badges, inventory, access control, and asset tracking."
+      },
+      {
+        "id": "ac-0261",
+        "q": "RIA",
+        "a": "Rich Internet Application",
+        "detail": "A web application with interactive features similar to desktop software. Commonly used in web-app architecture discussions."
+      },
+      {
+        "id": "ac-0262",
+        "q": "RIP",
+        "a": "Routing Information Protocol",
+        "detail": "A distance-vector routing protocol. Commonly used in small or legacy networks; limited by hop-count constraints."
+      },
+      {
+        "id": "ac-0263",
+        "q": "ROI",
+        "a": "Return on Investment",
+        "detail": "A measure comparing a benefit or gain to its cost. Commonly used to justify security investments and projects."
+      },
+      {
+        "id": "ac-0264",
+        "q": "RSA",
+        "a": "Rivest-Shamir-Adleman",
+        "detail": "A public-key cryptographic algorithm used for encryption, key exchange, and digital signatures. Commonly used in PKI and older TLS implementations."
+      },
+      {
+        "id": "ac-0265",
+        "q": "RSS",
+        "a": "Really Simple Syndication",
+        "detail": "A web-feed format for distributing frequently updated content. Commonly used for news or threat-intelligence feeds."
+      },
+      {
+        "id": "ac-0266",
+        "q": "RTBH",
+        "a": "Remotely Triggered Black Hole",
+        "detail": "A network technique that discards traffic destined for a targeted address. Commonly used as a last-resort DDoS mitigation."
+      },
+      {
+        "id": "ac-0267",
+        "q": "S/MIME",
+        "a": "Secure/Multipurpose Internet Mail Extensions",
+        "detail": "A standard for encrypting and digitally signing email using certificates. Commonly used to provide email confidentiality, integrity, and sender authentication."
+      },
+      {
+        "id": "ac-0268",
+        "q": "SaaS",
+        "a": "Software as a Service",
+        "detail": "A cloud model in which the provider delivers a complete application over the internet. Commonly used for email, collaboration, CRM, and business applications."
+      },
+      {
+        "id": "ac-0269",
+        "q": "SCEP",
+        "a": "Simple Certificate Enrollment Protocol",
+        "detail": "A protocol for automated certificate enrollment. Commonly used to provision certificates to network devices and endpoints."
+      },
+      {
+        "id": "ac-0270",
+        "q": "SDK",
+        "a": "Software Development Kit",
+        "detail": "A collection of tools, libraries, and documentation for building software for a platform. Commonly used by developers; dependencies require supply-chain review."
+      },
+      {
+        "id": "ac-0271",
+        "q": "SDP",
+        "a": "Software-Defined Perimeter",
+        "detail": "An architecture that verifies identity and device context before exposing application connectivity. Commonly used as a zero-trust-style approach to application access."
+      },
+      {
+        "id": "ac-0272",
+        "q": "SEH",
+        "a": "Structured Exception Handling",
+        "detail": "A Windows mechanism for handling exceptions in programs. Commonly used in Windows development; protections can reduce exploitability."
+      },
+      {
+        "id": "ac-0273",
+        "q": "SFTP",
+        "a": "SSH File Transfer Protocol",
+        "detail": "A secure file-transfer protocol that runs over SSH. Commonly used for encrypted administrative and automated file transfers."
+      },
+      {
+        "id": "ac-0274",
+        "q": "SHA",
+        "a": "Secure Hash Algorithm",
+        "detail": "A family of cryptographic hash functions. Commonly used for integrity checks, digital signatures, password protection, and HMAC."
+      },
+      {
+        "id": "ac-0275",
+        "q": "SIM",
+        "a": "Subscriber Identity Module",
+        "detail": "A card or embedded module that identifies a subscriber on a cellular network. Commonly used in mobile devices; SIM swapping is a relevant account-takeover risk."
+      },
+      {
+        "id": "ac-0276",
+        "q": "SMS",
+        "a": "Short Message Service",
+        "detail": "A text-messaging service for mobile devices. Commonly used for communications and one-time codes; vulnerable to SIM-swap and interception risks."
+      },
+      {
+        "id": "ac-0277",
+        "q": "SMTP",
+        "a": "Simple Mail Transfer Protocol",
+        "detail": "A protocol used to send and relay email. Commonly used by mail servers and clients for outbound email."
+      },
+      {
+        "id": "ac-0278",
+        "q": "SOAP",
+        "a": "Simple Object Access Protocol",
+        "detail": "A messaging protocol for exchanging structured information in web services. Commonly used in enterprise web-service integrations."
+      },
+      {
+        "id": "ac-0279",
+        "q": "SoC",
+        "a": "System on a Chip",
+        "detail": "An integrated circuit that combines multiple computing components on one chip. Commonly used in mobile, embedded, and IoT devices."
+      },
+      {
+        "id": "ac-0280",
+        "q": "SOC",
+        "a": "Security Operations Center",
+        "detail": "A team or facility that monitors, detects, investigates, and responds to security events. Commonly used for continuous security monitoring and incident response."
+      },
+      {
+        "id": "ac-0281",
+        "q": "SOHO",
+        "a": "Small Office/Home Office",
+        "detail": "A small-scale network or work environment. Commonly used in discussions of consumer-grade routers and limited IT resources."
+      },
+      {
+        "id": "ac-0282",
+        "q": "SPoF",
+        "a": "Single Point of Failure",
+        "detail": "A component whose failure can cause an entire system or service to fail. Commonly used in availability and resilience assessments."
+      },
+      {
+        "id": "ac-0283",
+        "q": "SRTP",
+        "a": "Secure Real-time Transport Protocol",
+        "detail": "A protocol that protects real-time voice and video media streams. Commonly used to secure VoIP and video conferencing media."
+      },
+      {
+        "id": "ac-0284",
+        "q": "SSH",
+        "a": "Secure Shell",
+        "detail": "A cryptographic network protocol for secure remote access and command execution. Commonly used for secure server administration and SFTP."
+      },
+      {
+        "id": "ac-0285",
+        "q": "SSID",
+        "a": "Service Set Identifier",
+        "detail": "The human-readable name of a Wi-Fi network. Commonly used by wireless clients to find and join a network."
+      },
+      {
+        "id": "ac-0286",
+        "q": "STIX",
+        "a": "Structured Threat Information Expression",
+        "detail": "A standardized language and format for representing cyber threat intelligence. Commonly used to share indicators, tactics, techniques, and threat relationships."
+      },
+      {
+        "id": "ac-0287",
+        "q": "TACACS+",
+        "a": "Terminal Access Controller Access-Control System Plus",
+        "detail": "A centralized AAA protocol commonly used for network-device administration. Commonly used to control administrative access to routers, switches, and firewalls."
+      },
+      {
+        "id": "ac-0288",
+        "q": "TAXII",
+        "a": "Trusted Automated Exchange of Intelligence Information",
+        "detail": "An application protocol for exchanging cyber threat intelligence. Commonly used to transport STIX threat-intelligence data."
+      },
+      {
+        "id": "ac-0289",
+        "q": "TCP",
+        "a": "Transmission Control Protocol",
+        "detail": "A connection-oriented transport protocol that provides reliable, ordered delivery. Commonly used by web, email, file-transfer, and many application services."
+      },
+      {
+        "id": "ac-0290",
+        "q": "TGT",
+        "a": "Ticket-Granting Ticket",
+        "detail": "A Kerberos ticket used to request service tickets without re-entering credentials. Commonly used in Active Directory Kerberos authentication."
+      },
+      {
+        "id": "ac-0291",
+        "q": "TKIP",
+        "a": "Temporal Key Integrity Protocol",
+        "detail": "A legacy Wi-Fi security protocol created as an interim improvement over WEP. Encountered in older wireless networks; generally avoided in favor of WPA2/WPA3."
+      },
+      {
+        "id": "ac-0292",
+        "q": "TOTP",
+        "a": "Time-based One-Time Password",
+        "detail": "A one-time password algorithm that derives codes from a shared secret and current time. Commonly used by authenticator apps for MFA."
+      },
+      {
+        "id": "ac-0293",
+        "q": "TTP",
+        "a": "Tactics, Techniques, and Procedures",
+        "detail": "The behavior patterns an adversary uses to achieve objectives. Commonly used in threat intelligence, MITRE ATT&CK mapping, and detection engineering."
+      },
+      {
+        "id": "ac-0294",
+        "q": "UAT",
+        "a": "User Acceptance Testing",
+        "detail": "Testing performed by intended users to confirm that a system meets business requirements. Commonly used before deploying an application or major change."
+      },
+      {
+        "id": "ac-0295",
+        "q": "UDP",
+        "a": "User Datagram Protocol",
+        "detail": "A connectionless transport protocol with low overhead and no built-in delivery guarantees. Commonly used for DNS, streaming, VoIP, and real-time services."
+      },
+      {
+        "id": "ac-0296",
+        "q": "UEBA",
+        "a": "User and Entity Behavior Analytics",
+        "detail": "Security analytics that identify anomalous behavior by users, devices, or other entities. Commonly used to detect insider threats and compromised accounts."
+      },
+      {
+        "id": "ac-0297",
+        "q": "UEFI",
+        "a": "Unified Extensible Firmware Interface",
+        "detail": "Modern firmware that initializes hardware and starts the operating system. Commonly used with Secure Boot to protect the boot process."
+      },
+      {
+        "id": "ac-0298",
+        "q": "USB",
+        "a": "Universal Serial Bus",
+        "detail": "A standard for connecting peripherals and transferring data or power. Commonly used for keyboards, storage, phones, and peripherals; removable media is a security risk."
+      },
+      {
+        "id": "ac-0299",
+        "q": "VDE",
+        "a": "Virtual Desktop Environment",
+        "detail": "A desktop environment delivered from centralized infrastructure rather than a local endpoint. Commonly used to centrally manage user desktops and data."
+      },
+      {
+        "id": "ac-0300",
+        "q": "VDI",
+        "a": "Virtual Desktop Infrastructure",
+        "detail": "A technology that hosts desktop operating systems on centralized servers and delivers them remotely. Commonly used for controlled remote desktops and centralized management."
+      },
+      {
+        "id": "ac-0301",
+        "q": "VM",
+        "a": "Virtual Machine",
+        "detail": "A software-defined computer running on virtualized hardware. Commonly used for servers, desktops, labs, and cloud workloads."
+      },
+      {
+        "id": "ac-0302",
+        "q": "VMI",
+        "a": "Virtual Mobile Infrastructure",
+        "detail": "A model that runs a mobile operating environment in a data center and streams it to a device. Commonly used to keep sensitive mobile data off the endpoint."
+      },
+      {
+        "id": "ac-0303",
+        "q": "VoIP",
+        "a": "Voice over Internet Protocol",
+        "detail": "Voice communications carried over IP networks. Commonly used for IP phones and unified communications; may use SIP and SRTP."
+      },
+      {
+        "id": "ac-0304",
+        "q": "VPS",
+        "a": "Virtual Private Server",
+        "detail": "A virtual server instance hosted on shared physical infrastructure. Commonly used for web hosting and cloud workloads."
+      },
+      {
+        "id": "ac-0305",
+        "q": "WAN",
+        "a": "Wide Area Network",
+        "detail": "A network spanning large geographic areas and connecting LANs. Commonly used to connect sites, branches, and data centers."
+      },
+      {
+        "id": "ac-0306",
+        "q": "WAP",
+        "a": "Wireless Access Point",
+        "detail": "A device that provides Wi-Fi connectivity to wireless clients. Commonly used in enterprise and home wireless networks."
+      },
+      {
+        "id": "ac-0307",
+        "q": "WEP",
+        "a": "Wired Equivalent Privacy",
+        "detail": "An obsolete Wi-Fi security protocol with serious cryptographic weaknesses. Encountered as a legacy wireless technology; should not be used."
+      },
+      {
+        "id": "ac-0308",
+        "q": "WIDS",
+        "a": "Wireless Intrusion Detection System",
+        "detail": "A system that monitors wireless activity for rogue access points or attacks. Commonly used to detect unauthorized or suspicious Wi-Fi devices."
+      },
+      {
+        "id": "ac-0309",
+        "q": "WIPS",
+        "a": "Wireless Intrusion Prevention System",
+        "detail": "A system that detects and can respond to unauthorized wireless activity. Commonly used to contain rogue access points and wireless attacks."
+      },
+      {
+        "id": "ac-0310",
+        "q": "WLAN",
+        "a": "Wireless Local Area Network",
+        "detail": "A LAN that uses Wi-Fi radio communications. Commonly used to provide local wireless network access."
+      },
+      {
+        "id": "ac-0311",
+        "q": "WMI",
+        "a": "Windows Management Instrumentation",
+        "detail": "A Windows framework for management and automation. Commonly used by administrators and attackers for remote queries and execution."
+      },
+      {
+        "id": "ac-0312",
+        "q": "WPA",
+        "a": "Wi-Fi Protected Access",
+        "detail": "A Wi-Fi security protocol introduced to improve on WEP. Encountered in older networks; WPA2 or WPA3 is preferred."
+      },
+      {
+        "id": "ac-0313",
+        "q": "WPA2",
+        "a": "Wi-Fi Protected Access 2",
+        "detail": "A Wi-Fi security standard based on AES-CCMP. Commonly used for secure Wi-Fi; Enterprise mode uses 802.1X."
+      },
+      {
+        "id": "ac-0314",
+        "q": "WPS",
+        "a": "Wi-Fi Protected Setup",
+        "detail": "A setup feature intended to simplify adding devices to Wi-Fi networks. Commonly found on consumer routers; PIN-based WPS has known security weaknesses."
+      },
+      {
+        "id": "ac-0315",
+        "q": "X.509",
+        "a": "X.509 Certificate Standard",
+        "detail": "A standard that defines the format of public-key certificates. Commonly used for TLS certificates, code signing, and PKI."
+      },
+      {
+        "id": "ac-0316",
+        "q": "XaaS",
+        "a": "Anything as a Service",
+        "detail": "A broad term for services delivered through a cloud service model. Commonly used to describe the general cloud-service ecosystem."
+      },
+      {
+        "id": "ac-0317",
+        "q": "XOR",
+        "a": "Exclusive OR",
+        "detail": "A logical operation that returns true when inputs differ. Commonly used in cryptography and bitwise operations."
+      },
+      {
+        "id": "ac-0318",
+        "q": "ZTNA",
+        "a": "Zero Trust Network Access",
+        "detail": "An access approach that grants application access based on verified identity, device, and context rather than broad network trust. Commonly used as a replacement or complement to traditional remote-access VPNs."
+      }
+    ]
   }
 };

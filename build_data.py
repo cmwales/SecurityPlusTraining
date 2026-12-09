@@ -13,7 +13,7 @@ import re
 import sys
 
 
-def assign_card_ids(src, prefix):
+def assign_card_ids(src, prefix, case_sensitive=False):
     """Give every card a stable, unique "id" (e.g. fc-0001).
 
     Study progress is saved per card id, so ids must never change or be reused.
@@ -39,7 +39,10 @@ def assign_card_ids(src, prefix):
     by_question = {}
     for section, v in data.items():
         for card in v["cards"]:
-            key = re.sub(r"[^a-z0-9]", "", card["q"].lower())
+            # Acronyms compare case-sensitively: SoC (System on a Chip) and SOC
+            # (Security Operations Center) are different cards.
+            q = card["q"] if case_sensitive else card["q"].lower()
+            key = re.sub(r"[^A-Za-z0-9+/.]", "", q)
             if key in by_question:
                 sys.exit(f"{src}: duplicate question '{card['q']}' in '{section}' (also in '{by_question[key]}'). "
                          "Remove one, or reword it so it's unique.")
@@ -79,7 +82,7 @@ cards = write_js("Flashcards.json", "flashcards-data.js", "FLASHCARD_DATA")
 total = sum(len(v["cards"]) for v in cards.values())
 print(f"Wrote flashcards-data.js: {len(cards)} sections, {total} cards.")
 
-assign_card_ids("Acronyms.json", "ac")
+assign_card_ids("Acronyms.json", "ac", case_sensitive=True)
 acr = write_js("Acronyms.json", "acronyms-data.js", "ACRONYM_DATA")
 total = sum(len(v["cards"]) for v in acr.values())
 print(f"Wrote acronyms-data.js: {len(acr)} sections, {total} acronyms.")

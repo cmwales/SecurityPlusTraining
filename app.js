@@ -25,7 +25,7 @@
       unit: "acronyms",
       noun: "acronym",
       revealLabel: "Show Me",
-      subtitle: "Every acronym the Messer notes spell out, filed under the section where it's explained. See the acronym, say what it stands for, then check yourself.",
+      subtitle: "Every acronym the Messer notes spell out, filed under the section where it's explained, plus an Additional Acronyms list. See the acronym, say what it stands for, then check yourself.",
     },
   };
   for (const d of Object.values(DECKS)) {
@@ -143,6 +143,11 @@
             </label>
             <span class="count">${total} ${unit}</span>
           </div>`;
+      // A section with no objective number (e.g. "Additional Acronyms") is its own header
+      if (objNames.length === 1 && objNames[0] === o) {
+        html += `</div>`;
+        continue;
+      }
       for (const n of objNames) {
         html += `
           <div class="section-row">
@@ -1070,14 +1075,18 @@
     const pct = Math.round((masteredCount / total) * 100);
 
     const isAcronym = state.deck === "acronyms";
-    const location = `${escapeHtml(objectiveLabel(item.section))} &rsaquo; ${escapeHtml(sectionTitle(item.section))}`;
+    const location =
+      objectiveOf(item.section) === item.section
+        ? escapeHtml(item.section)
+        : `${escapeHtml(objectiveLabel(item.section))} &rsaquo; ${escapeHtml(sectionTitle(item.section))}`;
+    const where = [location, pageLabel(item.page)].filter(Boolean).join(" &middot; ");
 
     // Acronym cards hide the section until reveal so it doesn't give the answer away
     const answerBody = isAcronym
       ? `<div class="acronym-stands">${escapeHtml(item.a)}</div>
          <div class="acronym-detail">${escapeHtml(item.detail || "")}</div>
-         <div class="page-ref">Found in: ${location} &middot; ${pageLabel(item.page)}</div>`
-      : `${escapeHtml(item.a)}<div class="page-ref">${pageLabel(item.page)}</div>`;
+         <div class="page-ref">Found in: ${where}</div>`
+      : `${escapeHtml(item.a)}${item.page ? `<div class="page-ref">${pageLabel(item.page)}</div>` : ""}`;
 
     const answerHtml = s.revealed
       ? `<div class="flash-answer">${answerBody}</div>
@@ -1181,7 +1190,7 @@
             <div class="review-q">${escapeHtml(it.q)}</div>
             <div class="review-line correct-answer">${escapeHtml(it.a)}</div>
             ${it.detail ? `<div class="review-line">${escapeHtml(it.detail)}</div>` : ""}
-            <div class="review-line">${bits.join(", ")} &middot; ${escapeHtml(it.section)} &middot; ${pageLabel(it.page)}</div>
+            <div class="review-line">${[bits.join(", "), escapeHtml(it.section), pageLabel(it.page)].filter(Boolean).join(" &middot; ")}</div>
           </div>`;
       }
       reviewHtml += `</details>`;

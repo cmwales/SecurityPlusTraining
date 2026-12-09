@@ -28,7 +28,10 @@
       subtitle: "Every acronym the Messer notes spell out, filed under the section where it's explained. See the acronym, say what it stands for, then check yourself.",
     },
   };
-  for (const d of Object.values(DECKS)) d.selected = new Set(loadFlashSelection(d));
+  for (const d of Object.values(DECKS)) {
+    d.selected = new Set(loadFlashSelection(d));
+    d.mode = "sections"; // what to study: sections | all | weakest | unmastered | mastered
+  }
 
   const state = {
     screen: "home",
@@ -37,7 +40,8 @@
     quiz: null, // { items: [...], index, score: {correct, wrong} }
     deck: "cards", // which flashcard deck is active: "cards" or "acronyms"
     flashShuffle: true,
-    flash: null, // { items: [...], index, revealed, got: [], missed: [] }
+    flashBatch: 20, // cards per session (0 = all)
+    flash: null, // review session: { cards, queue, streak, perCard, masteredIds, attempts, revealed, undo }
   };
 
   function deck() {
@@ -469,12 +473,12 @@
         </button>
         <button class="mode-card" id="btn-mode-flash">
           <span class="mode-title">Flashcards</span>
-          <span class="mode-desc">Short questions from the study notes. Answer in your head, then flip to check.</span>
+          <span class="mode-desc">Short questions from the study notes. Answer in your head, then flip to check. Missed cards come back until you know them.</span>
           <span class="mode-meta">${cardCount} cards</span>
         </button>
         <button class="mode-card" id="btn-mode-acronyms">
           <span class="mode-title">Acronyms</span>
-          <span class="mode-desc">See an acronym, say what it stands for, then reveal the answer, what it does, and where it's found.</span>
+          <span class="mode-desc">See an acronym, say what it stands for, then reveal the answer, what it does, and where it's found. Missed ones come back until you know them.</span>
           <span class="mode-meta">${acronymCount} acronyms</span>
         </button>
       </div>
@@ -532,32 +536,177 @@
     return groups;
   }
 
-  function buildFlashItems() {
-    const items = [];
-    for (const name of Object.keys(deck().data)) {
-      if (!deck().selected.has(name)) continue;
-      for (const c of deck().data[name].cards) {
-        items.push({ section: name, domain: deck().data[name].domain, page: c.page || deck().data[name].page, q: c.q, a: c.a, detail: c.detail });
+  // ---------- flashcards & acronyms: round-based review ----------
+  //
+  // Cards come back until you know them. After revealing the answer:
+  //   Missed it  -> back into the queue 3 cards later
+  //   Struggled  -> back into the queue 7 cards later
+  //   Got it     -> to the back of the queue
+  //   Got it 3 times in a row this session -> mastered, leaves the session
+  // A session ends once every card has been mastered, not just seen.
+  // Per-card stats are kept in localStorage (this browser only; export/import moves them).
+
+  const MASTERY_STREAK = 3;
+  const REINSERT = { missed: 3, struggled: 7 };
+  const UPCOMING_SHOWN = 6;
+  const PROGRESS_KEY = "secplus.progress.v1";
+
+  const STUDY_MODES = [
+    { key: "sections", label: "By section", desc: "Pick sections from the notes below." },
+    { key: "all", label: "Everything", desc: "Randomized across every section." },
+    { key: "weakest", label: "Weakest", desc: "The ones you've missed or struggled with most." },
+    { key: "unmastered", label: "Unmastered", desc: "Everything you haven't mastered yet." },
+    { key: "mastered", label: "Mastered", desc: "Check that you still remember them." },
+  ];
+
+  const BATCH_SIZES = [
+    { value: 10, label: "10", hint: "Quick" },
+    { value: 20, label: "20", hint: "Standard" },
+    { value: 50, label: "50", hint: "Intensive" },
+    { value: 0, label: "All", hint: "Comprehensive" },
+  ];
+
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+  // ----- card catalog (built once per deck) -----
+  // Every card has a stable "id" (fc-0001, ac-0001, ...) assigned by build_data.py;
+  // progress is saved against it, so editing a card's text keeps its history.
+
+  function deckItems(key = state.deck) {
+    const d = DECKS[key];
+    if (!d.items) {
+      d.items = [];
+      d.byId = new Map();
+      for (const [name, v] of Object.entries(d.data)) {
+        for (const c of v.cards) {
+          const id = c.id;
+          const item = { id, section: name, domain: v.domain, page: c.page || v.page, q: c.q, a: c.a, detail: c.detail };
+          d.items.push(item);
+          d.byId.set(id, item);
+        }
       }
     }
-    return state.flashShuffle ? shuffle(items) : items;
+    return d.items;
+  }
+
+  function itemById(id) {
+    deckItems();
+    return deck().byId.get(id);
+  }
+
+  // ----- saved progress -----
+
+  function plainObject(v) {
+    return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  }
+
+  function loadProgress() {
+    try {
+      const p = plainObject(JSON.parse(localStorage.getItem(PROGRESS_KEY)));
+      return { cards: plainObject(p.cards), acronyms: plainObject(p.acronyms) };
+    } catch (e) {
+      return { cards: {}, acronyms: {} };
+    }
+  }
+
+  let progress = loadProgress();
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+    } catch (e) {
+      // storage unavailable - progress just won't be remembered
+    }
+  }
+
+  const EMPTY_STAT = Object.freeze({
+    timesCorrect: 0,
+    timesMissed: 0,
+    timesStruggled: 0,
+    consecutiveCorrect: 0,
+    mastered: false,
+  });
+
+  function getStat(id) {
+    return progress[state.deck][id] || EMPTY_STAT;
+  }
+
+  function mutableStat(id) {
+    const p = progress[state.deck];
+    if (!p[id]) p[id] = { ...EMPTY_STAT };
+    return p[id];
+  }
+
+  function attemptsOf(s) {
+    return s.timesCorrect + s.timesMissed + s.timesStruggled;
+  }
+
+  function weakness(s) {
+    const n = attemptsOf(s);
+    return n === 0 ? 0 : (2 * s.timesMissed + s.timesStruggled) / n;
+  }
+
+  const isWeak = (it) => {
+    const s = getStat(it.id);
+    return s.timesMissed + s.timesStruggled > 0;
+  };
+  const isMastered = (it) => getStat(it.id).mastered;
+
+  // ----- building a session -----
+
+  function poolFor(mode) {
+    const items = deckItems();
+    switch (mode) {
+      case "sections":
+        return items.filter((it) => deck().selected.has(it.section));
+      case "all":
+        return items.slice();
+      case "weakest":
+        return items.filter(isWeak);
+      case "unmastered":
+        return items.filter((it) => !isMastered(it));
+      case "mastered":
+        return items.filter(isMastered);
+      default:
+        return [];
+    }
+  }
+
+  function batchCount(poolSize) {
+    return state.flashBatch > 0 ? Math.min(state.flashBatch, poolSize) : poolSize;
+  }
+
+  function pickBatch() {
+    let pool = poolFor(deck().mode);
+    if (deck().mode === "weakest") {
+      // Weakest first; random tie-break so repeated sessions vary
+      pool = shuffle(pool).sort((a, b) => weakness(getStat(b.id)) - weakness(getStat(a.id)));
+    } else if (state.flashShuffle || deck().mode !== "sections") {
+      pool = shuffle(pool);
+    }
+    const batch = pool.slice(0, batchCount(pool.length));
+    return state.flashShuffle ? shuffle(batch) : batch;
   }
 
   function startFlash(items) {
     if (items.length === 0) return;
-    state.flash = { items, index: 0, revealed: false, got: [], missed: [] };
+    state.flash = {
+      cards: items.slice(),
+      queue: items.map((it) => it.id),
+      streak: {}, // id -> consecutive correct this session
+      perCard: {}, // id -> { missed, struggled, got }
+      masteredIds: [],
+      attempts: 0,
+      revealed: false,
+      undo: null,
+    };
     state.screen = "flash";
     renderFlash();
   }
 
   // ---------- flashcards: setup screen ----------
 
-  function renderFlashSetup() {
-    state.screen = "flash-setup";
-    const groups = flashSectionsGroupedByDomain();
-    const allNames = Object.keys(deck().data);
-    const allSelected = allNames.length > 0 && allNames.every((n) => deck().selected.has(n));
-
+  function sectionPickerHtml(groups) {
     let groupsHtml = "";
     for (const [domain, names] of groups) {
       const selCount = names.filter((n) => deck().selected.has(n)).length;
@@ -586,36 +735,147 @@
           <div class="domain-body">${rows}</div>
         </details>`;
     }
-
-    const totalSelected = [...deck().selected].reduce(
-      (sum, n) => sum + (deck().data[n] ? deck().data[n].cards.length : 0),
-      0
-    );
-
-    app.innerHTML = `
-      <button class="link" id="btn-home">&larr; Home</button>
-      <h1>${deck().title}</h1>
-      <p class="subtitle">${deck().subtitle}</p>
-
-      <div class="panel">
-        <h2>Choose Sections</h2>
+    const allNames = Object.keys(deck().data);
+    const allSelected = allNames.length > 0 && allNames.every((n) => deck().selected.has(n));
+    return `
+      <div class="section-picker">
         <div class="toolbar">
           <button id="btn-flash-all">${allSelected ? "Clear All" : "Select All"}</button>
         </div>
         ${groupsHtml}
+      </div>`;
+  }
+
+  function renderFlashSetup() {
+    state.screen = "flash-setup";
+    const groups = flashSectionsGroupedByDomain();
+    const allNames = Object.keys(deck().data);
+    const items = deckItems();
+
+    const counts = {};
+    for (const m of STUDY_MODES) counts[m.key] = poolFor(m.key).length;
+
+    const modesHtml = STUDY_MODES.map((m) => {
+      const checked = deck().mode === m.key;
+      const countLabel = m.key === "sections" ? `${counts.sections} selected` : `${counts[m.key]}`;
+      return `
+        <label class="study-option ${checked ? "active" : ""}">
+          <input type="radio" name="flash-mode" value="${m.key}" ${checked ? "checked" : ""}>
+          <span class="study-option-text">
+            <span class="study-option-label">${m.label}</span>
+            <span class="study-option-desc">${m.desc}</span>
+          </span>
+          <span class="count">${countLabel}</span>
+        </label>${m.key === "sections" && checked ? sectionPickerHtml(groups) : ""}`;
+    }).join("");
+
+    const batchHtml = BATCH_SIZES.map(
+      (b) => `
+        <button class="seg ${state.flashBatch === b.value ? "active" : ""}" data-batch="${b.value}">
+          <span class="seg-label">${b.label}</span><span class="seg-hint">${b.hint}</span>
+        </button>`
+    ).join("");
+
+    const poolSize = counts[deck().mode];
+    const sessionSize = batchCount(poolSize);
+    const emptyMsg =
+      poolSize > 0
+        ? ""
+        : {
+            sections: "Select at least one section to begin.",
+            weakest: `Nothing here yet. ${deck().title} you miss or struggle with will show up here.`,
+            unmastered: `You've mastered every ${deck().noun}. Try a Mastered session to check you still know them.`,
+            mastered: `Nothing mastered yet. Get a ${deck().noun} right ${MASTERY_STREAK} times in a row to master it.`,
+            all: `No ${deck().unit} found.`,
+          }[deck().mode];
+
+    const mastered = items.filter(isMastered).length;
+    const seen = items.filter((it) => attemptsOf(getStat(it.id)) > 0).length;
+    const pct = items.length ? Math.round((mastered / items.length) * 100) : 0;
+
+    app.innerHTML = `
+      <button class="link" id="btn-home">&larr; Home</button>
+      <h1>${deck().title}</h1>
+      <p class="subtitle">${deck().subtitle} ${deck().title} you miss come back sooner, and a session ends when you've got every one right ${MASTERY_STREAK} times in a row.</p>
+
+      <div class="panel">
+        <h2>What to study</h2>
+        <div class="study-options">${modesHtml}</div>
+
+        <h2 class="mt">How many at once</h2>
+        <div class="segmented">${batchHtml}</div>
+
         <div class="controls-row">
           <label class="toggle-row">
             <input type="checkbox" id="chk-flash-shuffle" ${state.flashShuffle ? "checked" : ""}>
             Shuffle
           </label>
-          <button class="primary" id="btn-flash-start" ${totalSelected === 0 ? "disabled" : ""}>
-            Start (${totalSelected} ${totalSelected === 1 ? deck().noun : deck().unit})
+          <button class="primary" id="btn-flash-start" ${poolSize === 0 ? "disabled" : ""}>
+            Start (${plural(sessionSize, deck().noun, deck().unit)})
           </button>
         </div>
-        ${totalSelected === 0 ? '<div class="error">Select at least one section to begin.</div>' : ""}
+        ${emptyMsg ? `<div class="error">${emptyMsg}</div>` : ""}
+      </div>
+
+      <div class="panel">
+        <h2>Your progress</h2>
+        <div class="progress-bar"><div class="progress-fill good" style="width:${pct}%"></div></div>
+        <div class="results-grid three">
+          <div class="stat-box"><div class="num" style="color:var(--good)">${mastered}</div><div class="label">Mastered</div></div>
+          <div class="stat-box"><div class="num">${seen - mastered}</div><div class="label">Learning</div></div>
+          <div class="stat-box"><div class="num" style="color:var(--muted)">${items.length - seen}</div><div class="label">Not seen</div></div>
+        </div>
+        <p class="note">Progress is saved in this browser only. Export it to move it to another browser or device. The file holds both Flashcards and Acronyms.</p>
+        <div class="toolbar no-margin">
+          <button id="btn-export">Export progress</button>
+          <button id="btn-import">Import progress</button>
+          <button id="btn-reset" class="danger">Reset ${deck().title} progress</button>
+          <input type="file" id="file-import" accept="application/json,.json" hidden>
+        </div>
       </div>
     `;
 
+    app.querySelectorAll('input[name="flash-mode"]').forEach((r) =>
+      r.addEventListener("change", (e) => {
+        deck().mode = e.target.value;
+        renderFlashSetup();
+      })
+    );
+
+    app.querySelectorAll("[data-batch]").forEach((b) =>
+      b.addEventListener("click", () => {
+        state.flashBatch = Number(b.getAttribute("data-batch"));
+        renderFlashSetup();
+      })
+    );
+
+    if (deck().mode === "sections") wireSectionPicker(groups, allNames);
+
+    document.getElementById("btn-home").addEventListener("click", renderHome);
+
+    document.getElementById("chk-flash-shuffle").addEventListener("change", (e) => {
+      state.flashShuffle = e.target.checked;
+    });
+
+    document.getElementById("btn-flash-start").addEventListener("click", () => {
+      startFlash(pickBatch());
+    });
+
+    document.getElementById("btn-export").addEventListener("click", exportProgress);
+    const fileInput = document.getElementById("file-import");
+    document.getElementById("btn-import").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files[0]) importProgress(fileInput.files[0]);
+    });
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      if (!confirm(`Reset all ${deck().title} progress? This can't be undone. Export first if you want a backup.`)) return;
+      progress[state.deck] = {};
+      saveProgress();
+      renderFlashSetup();
+    });
+  }
+
+  function wireSectionPicker(groups, allNames) {
     // Remember which domains are expanded so re-renders don't collapse them
     app.querySelectorAll("details.domain-details").forEach((d) => {
       d.addEventListener("toggle", () => {
@@ -637,9 +897,7 @@
       cb.addEventListener("click", (e) => e.stopPropagation());
       cb.addEventListener("change", (e) => {
         const names = groups.get(e.target.getAttribute("data-flash-domain"));
-        names.forEach((n) =>
-          e.target.checked ? deck().selected.add(n) : deck().selected.delete(n)
-        );
+        names.forEach((n) => (e.target.checked ? deck().selected.add(n) : deck().selected.delete(n)));
         saveFlashSelection();
         renderFlashSetup();
       });
@@ -655,22 +913,66 @@
       });
     });
 
-    document.getElementById("btn-home").addEventListener("click", renderHome);
-
     document.getElementById("btn-flash-all").addEventListener("click", () => {
+      const allSelected = allNames.every((n) => deck().selected.has(n));
       if (allSelected) deck().selected.clear();
       else allNames.forEach((n) => deck().selected.add(n));
       saveFlashSelection();
       renderFlashSetup();
     });
+  }
 
-    document.getElementById("chk-flash-shuffle").addEventListener("change", (e) => {
-      state.flashShuffle = e.target.checked;
-    });
+  function exportProgress() {
+    const payload = { app: "secplus-study", version: 1, exportedAt: new Date().toISOString(), progress };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `secplus-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
 
-    document.getElementById("btn-flash-start").addEventListener("click", () => {
-      startFlash(buildFlashItems());
-    });
+  function importProgress(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      let parsed;
+      try {
+        parsed = JSON.parse(reader.result);
+      } catch (e) {
+        alert("That file isn't valid JSON.");
+        return;
+      }
+      const incoming = parsed && plainObject(parsed.progress);
+      if (!incoming || (!incoming.cards && !incoming.acronyms)) {
+        alert("That file doesn't look like a progress export from this app.");
+        return;
+      }
+      const num = (v) => (Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0);
+      const clean = { cards: {}, acronyms: {} };
+      let total = 0;
+      for (const key of Object.keys(clean)) {
+        deckItems(key);
+        for (const [id, s] of Object.entries(plainObject(incoming[key]))) {
+          if (!DECKS[key].byId.has(id) || !s || typeof s !== "object") continue;
+          clean[key][id] = {
+            timesCorrect: num(s.timesCorrect),
+            timesMissed: num(s.timesMissed),
+            timesStruggled: num(s.timesStruggled),
+            consecutiveCorrect: num(s.consecutiveCorrect),
+            mastered: s.mastered === true,
+          };
+          total++;
+        }
+      }
+      if (!confirm(`Replace your current Flashcards and Acronyms progress with ${plural(total, "card", "cards")} from this file?`)) return;
+      progress = clean;
+      saveProgress();
+      renderFlashSetup();
+    };
+    reader.readAsText(file);
   }
 
   // ---------- flashcards: card screen ----------
@@ -681,25 +983,91 @@
     renderFlash();
   }
 
-  function gradeFlash(gotIt) {
-    const flash = state.flash;
-    if (state.screen !== "flash" || !flash.revealed) return;
-    const item = flash.items[flash.index];
-    (gotIt ? flash.got : flash.missed).push(item);
-    if (flash.index === flash.items.length - 1) {
-      renderFlashResults();
+  function gradeFlash(result) {
+    const s = state.flash;
+    if (state.screen !== "flash" || !s.revealed || s.queue.length === 0) return;
+
+    const id = s.queue[0];
+    const stat = mutableStat(id);
+
+    // Snapshot for one-step undo
+    s.undo = {
+      queue: s.queue.slice(),
+      streak: { ...s.streak },
+      perCard: JSON.parse(JSON.stringify(s.perCard)),
+      masteredIds: s.masteredIds.slice(),
+      attempts: s.attempts,
+      id,
+      stat: progress[state.deck][id] ? { ...progress[state.deck][id] } : null,
+    };
+
+    s.queue.shift();
+    s.attempts++;
+    const pc = (s.perCard[id] = s.perCard[id] || { missed: 0, struggled: 0, got: 0 });
+
+    if (result === "got") {
+      pc.got++;
+      stat.timesCorrect++;
+      stat.consecutiveCorrect++;
+      s.streak[id] = (s.streak[id] || 0) + 1;
+      if (s.streak[id] >= MASTERY_STREAK) {
+        s.masteredIds.push(id);
+        stat.mastered = true;
+      } else {
+        s.queue.push(id);
+      }
     } else {
-      flash.index++;
-      flash.revealed = false;
-      renderFlash();
+      if (result === "missed") {
+        pc.missed++;
+        stat.timesMissed++;
+      } else {
+        pc.struggled++;
+        stat.timesStruggled++;
+      }
+      stat.consecutiveCorrect = 0;
+      stat.mastered = false;
+      s.streak[id] = 0;
+      s.queue.splice(Math.min(REINSERT[result], s.queue.length), 0, id);
     }
+
+    saveProgress();
+    s.revealed = false;
+    if (s.queue.length === 0) renderFlashResults();
+    else renderFlash();
+  }
+
+  function undoFlash() {
+    const s = state.flash;
+    if (!s || !s.undo || (state.screen !== "flash" && state.screen !== "flash-results")) return;
+    const u = s.undo;
+    s.queue = u.queue;
+    s.streak = u.streak;
+    s.perCard = u.perCard;
+    s.masteredIds = u.masteredIds;
+    s.attempts = u.attempts;
+    if (u.stat) progress[state.deck][u.id] = u.stat;
+    else delete progress[state.deck][u.id];
+    saveProgress();
+    s.undo = null;
+    s.revealed = true; // back on the graded card with its answer showing
+    state.screen = "flash";
+    renderFlash();
+  }
+
+  function streakDots(n) {
+    let html = "";
+    for (let i = 0; i < MASTERY_STREAK; i++) html += `<span class="dot ${i < n ? "on" : ""}"></span>`;
+    return html;
   }
 
   function renderFlash() {
-    const flash = state.flash;
-    const item = flash.items[flash.index];
-    const total = flash.items.length;
-    const pct = Math.round((flash.index / total) * 100);
+    state.screen = "flash";
+    const s = state.flash;
+    const item = itemById(s.queue[0]);
+    const total = s.cards.length;
+    const masteredCount = s.masteredIds.length;
+    const streak = s.streak[item.id] || 0;
+    const pct = Math.round((masteredCount / total) * 100);
 
     const isAcronym = state.deck === "acronyms";
     const location = `${escapeHtml(objectiveLabel(item.section))} &rsaquo; ${escapeHtml(sectionTitle(item.section))}`;
@@ -711,38 +1079,71 @@
          <div class="page-ref">Found in: ${location} &middot; ${pageLabel(item.page)}</div>`
       : `${escapeHtml(item.a)}<div class="page-ref">${pageLabel(item.page)}</div>`;
 
-    const answerHtml = flash.revealed
+    const answerHtml = s.revealed
       ? `<div class="flash-answer">${answerBody}</div>
-         <div class="flash-actions">
+         <div class="flash-actions three">
            <button class="grade bad" id="btn-missed">Missed it</button>
+           <button class="grade warn" id="btn-struggled">Struggled</button>
            <button class="grade good" id="btn-got">Got it</button>
          </div>`
       : `<div class="flash-actions">
            <button class="primary" id="btn-reveal">${deck().revealLabel}</button>
          </div>`;
 
+    // Upcoming acronyms are short enough to preview; flashcard questions aren't
+    let upcomingHtml = "";
+    if (isAcronym) {
+      const next = s.queue.slice(1, 1 + UPCOMING_SHOWN);
+      const extra = s.queue.length - 1 - next.length;
+      upcomingHtml = `
+        <div class="panel upcoming">
+          <div class="upcoming-title">Up next</div>
+          <div class="chips">
+            ${next.length
+              ? next.map((id) => `<span class="chip">${escapeHtml(itemById(id).q)}</span>`).join("") +
+                (extra > 0 ? `<span class="chip more">+${extra}</span>` : "")
+              : `<span class="note">This is the last one.</span>`}
+          </div>
+        </div>`;
+    }
+
     app.innerHTML = `
       <div class="quiz-header">
-        <span>${isAcronym ? "Acronym" : "Card"} ${flash.index + 1} of ${total}</span>
-        <span>${flash.got.length} got it &middot; ${flash.missed.length} missed</span>
+        <span>${plural(s.attempts, "attempt", "attempts")} &middot; ${s.queue.length} left in the queue</span>
+        <span>Mastered ${masteredCount} of ${total}</span>
       </div>
-      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="progress-bar"><div class="progress-fill good" style="width:${pct}%"></div></div>
 
       <div class="panel flash-card">
         <div class="question-domain">${isAcronym ? `${escapeHtml(item.domain)} &middot; What does this stand for?` : location}</div>
         <div class="flash-question${isAcronym ? " acronym-question" : ""}">${escapeHtml(item.q)}</div>
+        <div class="streak" title="Correct in a row this session">
+          ${streakDots(streak)}<span>${streak} of ${MASTERY_STREAK} in a row</span>
+        </div>
         ${answerHtml}
       </div>
-      <button class="link" id="btn-flash-quit">End session &amp; see results</button>
+      ${upcomingHtml}
+      <div class="session-actions">
+        <button class="link" id="btn-flash-undo" ${s.undo ? "" : "disabled"}>Undo last answer</button>
+        <button class="link" id="btn-flash-restart">Restart session</button>
+        <button class="link" id="btn-flash-quit">End session &amp; see results</button>
+      </div>
     `;
 
-    if (flash.revealed) {
-      document.getElementById("btn-got").addEventListener("click", () => gradeFlash(true));
-      document.getElementById("btn-missed").addEventListener("click", () => gradeFlash(false));
+    if (s.revealed) {
+      document.getElementById("btn-got").addEventListener("click", () => gradeFlash("got"));
+      document.getElementById("btn-struggled").addEventListener("click", () => gradeFlash("struggled"));
+      document.getElementById("btn-missed").addEventListener("click", () => gradeFlash("missed"));
     } else {
       document.getElementById("btn-reveal").addEventListener("click", revealFlash);
     }
 
+    document.getElementById("btn-flash-undo").addEventListener("click", undoFlash);
+    document.getElementById("btn-flash-restart").addEventListener("click", () => {
+      if (s.attempts === 0 || confirm("Restart this session? The same cards are reshuffled and streaks reset. Saved progress is kept.")) {
+        startFlash(state.flashShuffle ? shuffle(s.cards) : s.cards);
+      }
+    });
     document.getElementById("btn-flash-quit").addEventListener("click", renderFlashResults);
   }
 
@@ -750,69 +1151,104 @@
 
   function renderFlashResults() {
     state.screen = "flash-results";
-    const flash = state.flash;
-    const seen = flash.got.length + flash.missed.length;
-    const pct = seen === 0 ? 0 : Math.round((flash.got.length / seen) * 100);
-    const unseen = flash.items.length - seen;
+    const s = state.flash;
+    const total = s.cards.length;
+    const masteredCount = s.masteredIds.length;
+    const complete = s.queue.length === 0;
+    let missed = 0;
+    let struggled = 0;
+    for (const pc of Object.values(s.perCard)) {
+      missed += pc.missed;
+      struggled += pc.struggled;
+    }
+
+    const score = (pc) => 2 * pc.missed + pc.struggled;
+    const hardest = Object.entries(s.perCard)
+      .filter(([, pc]) => score(pc) > 0)
+      .sort(([, a], [, b]) => score(b) - score(a))
+      .map(([id, pc]) => ({ item: itemById(id), pc }));
 
     let reviewHtml = "";
-    if (flash.missed.length > 0) {
+    if (hardest.length > 0) {
       reviewHtml = `<details class="review-details" open>
-        <summary>Review ${flash.missed.length} missed ${flash.missed.length === 1 ? deck().noun : deck().unit}</summary>`;
-      for (const it of flash.missed) {
+        <summary>Hardest ${hardest.length === 1 ? deck().noun : deck().unit} this session (${hardest.length})</summary>`;
+      for (const { item: it, pc } of hardest) {
+        const bits = [];
+        if (pc.missed) bits.push(`missed ${pc.missed}&times;`);
+        if (pc.struggled) bits.push(`struggled ${pc.struggled}&times;`);
         reviewHtml += `
           <div class="review-item wrong">
             <div class="review-q">${escapeHtml(it.q)}</div>
             <div class="review-line correct-answer">${escapeHtml(it.a)}</div>
             ${it.detail ? `<div class="review-line">${escapeHtml(it.detail)}</div>` : ""}
-            <div class="review-line">${escapeHtml(it.section)} &middot; ${pageLabel(it.page)}</div>
+            <div class="review-line">${bits.join(", ")} &middot; ${escapeHtml(it.section)} &middot; ${pageLabel(it.page)}</div>
           </div>`;
       }
       reviewHtml += `</details>`;
     }
 
+    const Unit = deck().title === "Acronyms" ? "Acronyms" : "Cards";
+
     app.innerHTML = `
-      <h1>${deck().title} Results</h1>
+      <h1>${deck().title}: ${complete ? "Session Complete" : "Session Ended"}</h1>
       <div class="panel">
-        <div class="results-score ${pct >= 80 ? "pass" : "fail"}">${pct}%</div>
-        <div class="results-sub">${flash.got.length} of ${seen} ${deck().unit} known${unseen > 0 ? ` (${unseen} not reached)` : ""}</div>
-        <div class="results-grid">
-          <div class="stat-box"><div class="num" style="color:var(--good)">${flash.got.length}</div><div class="label">Got it</div></div>
-          <div class="stat-box"><div class="num" style="color:var(--bad)">${flash.missed.length}</div><div class="label">Missed</div></div>
+        <div class="results-score ${complete ? "pass" : "fail"}">${masteredCount} / ${total}</div>
+        <div class="results-sub">${complete
+          ? `Every ${deck().noun} answered correctly ${MASTERY_STREAK} times in a row.`
+          : `${deck().unit} mastered before you ended the session (${s.queue.length} still in the queue).`}</div>
+        <div class="results-grid three">
+          <div class="stat-box"><div class="num">${s.attempts}</div><div class="label">Attempts</div></div>
+          <div class="stat-box"><div class="num" style="color:var(--bad)">${missed}</div><div class="label">Missed</div></div>
+          <div class="stat-box"><div class="num" style="color:var(--warn)">${struggled}</div><div class="label">Struggled</div></div>
         </div>
         ${reviewHtml}
         <div class="controls-row">
-          ${flash.missed.length > 0 ? `<button class="primary" id="btn-flash-missed">Study Missed ${deck().title === "Acronyms" ? "Acronyms" : "Cards"} (${flash.missed.length})</button>` : ""}
-          <button id="btn-flash-restart">Restart All ${deck().title === "Acronyms" ? "Acronyms" : "Cards"}</button>
-          <button id="btn-flash-sections">Choose Different Sections</button>
+          ${!complete ? `<button class="primary" id="btn-flash-resume">Resume Session</button>` : ""}
+          <button ${complete ? 'class="primary"' : ""} id="btn-flash-next">Study Another Batch</button>
+          ${hardest.length > 0 ? `<button id="btn-flash-hardest">Study Hardest ${Unit} (${hardest.length})</button>` : ""}
+          <button id="btn-flash-repeat">Repeat These ${Unit}</button>
+          <button id="btn-flash-sections">Change What to Study</button>
           <button id="btn-home">Home</button>
         </div>
       </div>
     `;
 
-    const missedBtn = document.getElementById("btn-flash-missed");
-    if (missedBtn) {
-      missedBtn.addEventListener("click", () =>
-        startFlash(state.flashShuffle ? shuffle(flash.missed) : flash.missed.slice())
-      );
+    const resume = document.getElementById("btn-flash-resume");
+    if (resume) resume.addEventListener("click", renderFlash);
+    document.getElementById("btn-flash-next").addEventListener("click", () => {
+      const batch = pickBatch();
+      if (batch.length) startFlash(batch);
+      else renderFlashSetup();
+    });
+    const hardestBtn = document.getElementById("btn-flash-hardest");
+    if (hardestBtn) {
+      const items = hardest.map((h) => h.item);
+      hardestBtn.addEventListener("click", () => startFlash(state.flashShuffle ? shuffle(items) : items));
     }
-    document.getElementById("btn-flash-restart").addEventListener("click", () =>
-      startFlash(state.flashShuffle ? shuffle(flash.items) : flash.items.slice())
+    document.getElementById("btn-flash-repeat").addEventListener("click", () =>
+      startFlash(state.flashShuffle ? shuffle(s.cards) : s.cards)
     );
     document.getElementById("btn-flash-sections").addEventListener("click", renderFlashSetup);
     document.getElementById("btn-home").addEventListener("click", renderHome);
   }
 
-  // Keyboard shortcuts on the flashcard screen: Space/Enter = reveal, 1 = got it, 2 = missed
+  // Keyboard shortcuts on the flashcard screen:
+  // Space/Enter = reveal, 1 = got it, 2 = missed it, 3 = struggled, U = undo
   document.addEventListener("keydown", (e) => {
     if (state.screen !== "flash" || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
     if (!state.flash.revealed && (e.key === " " || e.key === "Enter")) {
       e.preventDefault();
       revealFlash();
     } else if (state.flash.revealed && e.key === "1") {
-      gradeFlash(true);
+      gradeFlash("got");
     } else if (state.flash.revealed && e.key === "2") {
-      gradeFlash(false);
+      gradeFlash("missed");
+    } else if (state.flash.revealed && e.key === "3") {
+      gradeFlash("struggled");
+    } else if (e.key === "u" || e.key === "U") {
+      undoFlash();
     }
   });
 

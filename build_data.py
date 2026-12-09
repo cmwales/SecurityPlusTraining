@@ -34,6 +34,16 @@ def assign_card_ids(src, prefix):
             if cid in seen:
                 sys.exit(f"{src}: duplicate card id '{cid}' in '{section}' (also in '{seen[cid]}').")
             seen[cid] = section
+    # The same question twice in one deck is ambiguous: remove true duplicates,
+    # or reword the question so its context makes it unique.
+    by_question = {}
+    for section, v in data.items():
+        for card in v["cards"]:
+            key = re.sub(r"[^a-z0-9]", "", card["q"].lower())
+            if key in by_question:
+                sys.exit(f"{src}: duplicate question '{card['q']}' in '{section}' (also in '{by_question[key]}'). "
+                         "Remove one, or reword it so it's unique.")
+            by_question[key] = section
     if missing:
         nums = [int(m.group(1)) for m in map(pattern.match, seen) if m]
         nxt = max(nums, default=0) + 1

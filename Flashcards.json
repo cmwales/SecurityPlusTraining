@@ -1324,8 +1324,8 @@
     "cards": [
       {
         "id": "fc-0212",
-        "q": "What is directory traversal?",
-        "a": "An attack where faulty configurations put data at risk. Other cloud service attacks include DoS, authentication bypass, and remote code execution."
+        "q": "Why is directory traversal a cloud-specific vulnerability?",
+        "a": "Faulty cloud configurations put data at risk by letting attackers read files outside the intended directories. Other cloud service attacks include DoS, authentication bypass, and remote code execution."
       },
       {
         "id": "fc-0213",

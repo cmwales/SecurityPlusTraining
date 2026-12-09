@@ -34,14 +34,14 @@ window.ACRONYM_DATA = {
         "id": "ac-0003",
         "q": "PEP",
         "a": "Policy Enforcement Point",
-        "detail": "The zero trust gatekeeper in the data plane. It allows, monitors, and terminates connections between subjects and enterprise resources.",
+        "detail": "The zero trust gatekeeper in the data plane. It allows, monitors, and terminates connections between subjects and enterprise resources. Plane: data plane (zero trust).",
         "page": "5"
       },
       {
         "id": "ac-0004",
         "q": "PDP",
         "a": "Policy Decision Point",
-        "detail": "The zero trust process for making an authentication decision, made up of the Policy Engine (grant, deny, revoke) and the Policy Administrator (tells the PEP).",
+        "detail": "The zero trust process for making an authentication decision, made up of the Policy Engine (grant, deny, revoke) and the Policy Administrator (tells the PEP). Plane: control plane (zero trust).",
         "page": "6"
       }
     ]
@@ -445,7 +445,7 @@ window.ACRONYM_DATA = {
         "id": "ac-0042",
         "q": "API",
         "a": "Application Programming Interface",
-        "detail": "The 'glue' that lets microservices work together as an application. Automation also uses APIs to talk to cloud services, firewalls, and operating systems.",
+        "detail": "The 'glue' that lets microservices work together as an application. Automation also uses APIs to talk to cloud services, firewalls, and operating systems. Plane: management plane (SDN) - an API is one way to configure and manage a device, along with SSH and a browser.",
         "page": "43"
       }
     ]
@@ -465,7 +465,7 @@ window.ACRONYM_DATA = {
         "id": "ac-0044",
         "q": "SDN",
         "a": "Software Defined Networking",
-        "detail": "Splitting a network device's functions into separate logical units - data, control, and management planes. Perfectly built for the cloud.",
+        "detail": "Splitting a network device's functions into separate logical units - data, control, and management planes. Perfectly built for the cloud. Plane: all three - data, control, and management.",
         "page": "44"
       }
     ]
@@ -559,7 +559,7 @@ window.ACRONYM_DATA = {
         "id": "ac-0054",
         "q": "NAT",
         "a": "Network Address Translation",
-        "detail": "A firewall/router function that translates addresses at the network edge. It's one of the simplest 'proxies' - a network-level proxy.",
+        "detail": "A firewall/router function that translates addresses at the network edge. It's one of the simplest 'proxies' - a network-level proxy. Plane: data plane - the translation happens in the data plane, while the control plane manages the NAT tables.",
         "page": "50"
       },
       {

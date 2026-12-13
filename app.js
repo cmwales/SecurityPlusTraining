@@ -27,7 +27,7 @@
       unit: "acronyms",
       noun: "acronym",
       revealLabel: "Show Me",
-      subtitle: "Every acronym the Messer notes spell out, filed under the section where it's explained, plus an Additional Acronyms list. See the acronym, say what it stands for, then check yourself.",
+      subtitle: "Key Security+ acronyms, filed under the section where it's explained, plus an Additional Acronyms list. See the acronym, say what it stands for, then check yourself.",
     },
   };
   for (const d of Object.values(DECKS)) {

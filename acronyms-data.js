@@ -13,7 +13,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Picture a spy agency guarding a vault: it keeps the secrets, makes sure nobody tampers with them, and is always open for the people allowed in."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -30,7 +31,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Like a triple-A roadside service call: first they check who you are, then what your plan lets you have, then they log the tow on your account."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -46,19 +48,21 @@ window.ACRONYM_DATA = {
         "page": "5",
         "hook": {
           "type": "meaning",
-          "text": "The P in the middle is the bouncer at the door. It doesn't make the call, it just carries out the decision."
-        }
+          "text": "PDP Decides; PEP Enforces. Both are Policy ___ Points. Think judge (D) versus bouncer (E)."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0004",
         "q": "PDP",
         "a": "Policy Decision Point",
-        "detail": "The zero trust process for making an authentication decision, made up of the Policy Engine (grant, deny, revoke) and the Policy Administrator (tells the PEP). Plane: control plane (zero trust).",
+        "detail": "The zero-trust component that decides whether access to a resource is allowed, denied or revoked. It includes the Policy Engine (makes the decision) and Policy Administrator (communicates the decision and establishes or terminates access through the PEP). Plane: control plane.",
         "page": "6",
         "hook": {
           "type": "meaning",
           "text": "The D in the middle is the Decider: the brain that says yes or no. Its partner at the door just carries out the decision."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -75,7 +79,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "The camera feed runs in a closed loop to your own monitors. It's never broadcast like regular TV."
-        }
+        },
+        "priority": "Low"
       }
     ]
   },
@@ -91,8 +96,9 @@ window.ACRONYM_DATA = {
         "page": "10",
         "hook": {
           "type": "image",
-          "text": "Think of it as the plumbing: the CAs, certificates and keys that let strangers trust each other's public keys."
-        }
+          "text": "A Public Key needs roads, bridges and trust signs: the I is the Infrastructure that supports it."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -109,7 +115,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Windows encrypting individual files and folders, as opposed to BitLocker encrypting the whole disk."
-        }
+        },
+        "priority": "Low"
       }
     ]
   },
@@ -126,7 +133,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "\"The Protected Motherboard\": a tiny trusted chip soldered onto one computer's board, holding that computer's keys."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0009",
@@ -137,7 +145,30 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "\"Heavy Security Machine\": a dedicated box, often rack-mounted, that stores and protects keys for many servers at once."
-        }
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0327",
+        "q": "PFS",
+        "a": "Perfect Forward Secrecy",
+        "detail": "Uses ephemeral key agreement so later compromise of a long-term private key does not expose previously established session keys.",
+        "hook": {
+          "type": "meaning",
+          "text": "Forward secrecy protects past sessions."
+        },
+        "priority": "Medium"
+      },
+      {
+        "id": "ac-0333",
+        "q": "3DES",
+        "a": "Triple Data Encryption Standard",
+        "detail": "Legacy symmetric cipher that applies DES three times. It is deprecated and should not be used for new designs.",
+        "hook": {
+          "type": "meaning",
+          "text": "Three DES operations; AES is the modern choice."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -153,8 +184,9 @@ window.ACRONYM_DATA = {
         "page": "16",
         "hook": {
           "type": "image",
-          "text": "It's the DMV of the internet: it checks your ID, then issues and signs your license (certificate)."
-        }
+          "text": "A Certificate is like a passport; the Authority is the office authorized to issue and sign it."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0011",
@@ -165,7 +197,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "\"Can you Sign this Request?\" You send your public key and details off, asking to be issued a certificate."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0012",
@@ -175,8 +208,9 @@ window.ACRONYM_DATA = {
         "page": "16",
         "hook": {
           "type": "phrase",
-          "text": "On a certificate: \"Same cert, Additional Names\" (www, mail, ...). In a data center: a whole network made of disks."
-        }
+          "text": "SAN has two homes: certificates have a Subject with Alternative Names; servers store data in a Storage Area Network."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0013",
@@ -186,8 +220,9 @@ window.ACRONYM_DATA = {
         "page": "16",
         "hook": {
           "type": "phrase",
-          "text": "\"Certificates Rudely Lost\": the CA publishes a list of certificates it has cancelled before they expired."
-        }
+          "text": "Certificate RIP List: the R means Revoked (Revocation). Imagine a list of canceled certificates stamped RIP."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0014",
@@ -198,7 +233,19 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Instead of downloading the CA's whole revocation list, ask online about the status of just this one certificate."
-        }
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0349",
+        "q": "RA",
+        "a": "Registration Authority / Recovery Agent",
+        "detail": "In PKI, a registration authority verifies identities before certificate issuance; a recovery agent is authorized to help recover protected keys or encrypted data.",
+        "hook": {
+          "type": "meaning",
+          "text": "Register identity or Recover data; context tells you which."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -210,12 +257,13 @@ window.ACRONYM_DATA = {
         "id": "ac-0015",
         "q": "APT",
         "a": "Advanced Persistent Threat",
-        "detail": "A threat actor, commonly a nation state, with constant attacks, massive resources, and the highest sophistication.",
+        "detail": "A sophisticated, well-resourced adversary or campaign that pursues a target over an extended period, adapts to defenses and seeks sustained access. Often associated with nation-states, but not limited to them.",
         "page": "18",
         "hook": {
           "type": "image",
           "text": "Like a squatter moving into your APaRTment: skilled, well funded, and stays hidden for months."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -223,17 +271,6 @@ window.ACRONYM_DATA = {
     "domain": "2.0 - Threats, Vulnerabilities, and Mitigations",
     "page": "19-20",
     "cards": [
-      {
-        "id": "ac-0016",
-        "q": "SVG",
-        "a": "Scalable Vector Graphic",
-        "detail": "An image format described in XML. It can carry HTML injection or JavaScript attack code, so browsers must provide input validation.",
-        "page": "19",
-        "hook": {
-          "type": "meaning",
-          "text": "An image file that's actually XML text, so a script can hide inside a picture. It can grow to any size without going blurry."
-        }
-      },
       {
         "id": "ac-0017",
         "q": "XML",
@@ -243,7 +280,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The X is eXtensible: you make up your own tags, like <name> or <price>, to describe the data."
-        }
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0018",
@@ -254,7 +292,30 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "\"My Support People\": the outside company you hand your IT to, and a back door into every one of its clients."
-        }
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0324",
+        "q": "MSSP",
+        "a": "Managed Security Service Provider",
+        "detail": "An external provider that manages security functions such as monitoring and incident detection. Distinguish from a general MSP.",
+        "hook": {
+          "type": "meaning",
+          "text": "MSP plus Security = MSSP."
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0331",
+        "q": "BEC",
+        "a": "Business Email Compromise",
+        "detail": "Social engineering that impersonates a trusted business contact or compromises an email account to trick people into payments or disclosure.",
+        "hook": {
+          "type": "meaning",
+          "text": "Fake boss or vendor email asking for money."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -270,8 +331,9 @@ window.ACRONYM_DATA = {
         "page": "22",
         "hook": {
           "type": "image",
-          "text": "A shared library book that a program borrows when it runs. Slip a poisoned book onto the shelf and you have this kind of injection."
-        }
+          "text": "Dynamically Link to a Library book only when your program needs it: the DLL is the shared book."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -288,7 +350,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "sound",
           "text": "Say it \"tock-too\": in the tick-tock between checking something and using it, an attacker swaps it out."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -304,8 +367,9 @@ window.ACRONYM_DATA = {
         "page": "25",
         "hook": {
           "type": "sound",
-          "text": "Say it \"sequel\": the language you use to ask a database questions."
-        }
+          "text": "Say SEQUEL: a Structured Question (Query) Language. Picture a database answering your structured questions."
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0022",
@@ -315,8 +379,9 @@ window.ACRONYM_DATA = {
         "page": "25",
         "hook": {
           "type": "meaning",
-          "text": "The little lowercase i is the sneaky bit tacked onto the database language through an input field."
-        }
+          "text": "SQL + i: picture a syringe labeled SQL injecting a query into a web form. The little i is injection."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -333,18 +398,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The X looks like a cross: script crosses from one site into another user's browser. The obvious 3-letter name was already taken by stylesheets."
-        }
-      },
-      {
-        "id": "ac-0024",
-        "q": "CSS",
-        "a": "Cascading Style Sheets",
-        "detail": "Something entirely different from cross-site scripting - which is why cross-site scripting is abbreviated XSS instead.",
-        "page": "25",
-        "hook": {
-          "type": "meaning",
-          "text": "Styles that flow down (cascade) through a web page: fonts, colors, layout. It's the reason the scripting attack had to use an X."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -361,7 +416,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "The product has reached the end of the road: the vendor stops selling it, and support is winding down."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0026",
@@ -372,7 +428,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "One letter longer than its cousin, and that extra S is for Service: it's completely gone. No patches, no help."
-        }
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -389,7 +446,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "\"Catalog of Vulnerabilities for Everyone\": each known flaw gets a public ID number, like 2024-1234."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -405,8 +463,9 @@ window.ACRONYM_DATA = {
         "page": "32",
         "hook": {
           "type": "image",
-          "text": "The thermostat and air ducts. A vendor for these systems was the way into the famous Target breach."
-        }
+          "text": "H heats, V ventilates, AC air-conditions: imagine a server room with three thermostat switches marked H, V and AC."
+        },
+        "priority": "Low"
       }
     ]
   },
@@ -423,7 +482,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "One attacker slamming the door so nobody else can get service."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0030",
@@ -434,7 +494,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The extra D at the front: the attack is spread out, a whole botnet slamming the door at once."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -450,8 +511,9 @@ window.ACRONYM_DATA = {
         "page": "34",
         "hook": {
           "type": "meaning",
-          "text": "The airwaves that Wi-Fi, Bluetooth and jammers all use."
-        }
+          "text": "Tune a Radio to a different Frequency; Wi-Fi and jammers use radio waves too."
+        },
+        "priority": "Low"
       }
     ]
   },
@@ -468,18 +530,31 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "sound",
           "text": "Say it \"sea-surf\": the attacker surfs on your logged-in session and forges a request that the site trusts because it comes from your browser."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0033",
         "q": "DEP",
         "a": "Data Execution Prevention",
-        "detail": "A privilege escalation mitigation where only data in executable areas can run.",
+        "detail": "A memory-protection feature that prevents code from executing in memory regions marked non-executable, helping mitigate attacks that try to run injected data as instructions.",
         "page": "37",
         "hook": {
           "type": "meaning",
-          "text": "Memory marked as data can't be run as code. It blocks buffer-overflow payloads."
-        }
+          "text": "Data is NOT code. Execution of data? Prevent it. Picture a red stop sign on a data-only memory page."
+        },
+        "priority": "Medium"
+      },
+      {
+        "id": "ac-0320",
+        "q": "ARP",
+        "a": "Address Resolution Protocol",
+        "detail": "Maps IPv4 addresses to local link-layer MAC addresses. ARP spoofing can redirect local traffic for an on-path attack.",
+        "hook": {
+          "type": "meaning",
+          "text": "ARP asks: which MAC owns this IP?"
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -495,19 +570,9 @@ window.ACRONYM_DATA = {
         "page": "38",
         "hook": {
           "type": "phrase",
-          "text": "\"My Dad's 5-year-old password\": it's old and broken (it has collisions), so don't use it for anything important."
-        }
-      },
-      {
-        "id": "ac-0035",
-        "q": "POODLE",
-        "a": "Padding Oracle On Downgraded Legacy Encryption",
-        "detail": "A 2014 on-path downgrade attack that forced clients to fall back to SSL 3.0. Because of it, modern browsers won't fall back to SSL 3.0.",
-        "page": "38",
-        "hook": {
-          "type": "image",
-          "text": "A fancy dog that gets downgraded to old SSL 3.0, while an oracle reads the padding to leak secrets."
-        }
+          "text": "Imagine a Message swallowed by a stomach that Digests it into a hash, marked with a big 5. The missing A is Algorithm."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -523,8 +588,9 @@ window.ACRONYM_DATA = {
         "page": "39",
         "hook": {
           "type": "meaning",
-          "text": "The clues that you've been breached: odd traffic, unknown processes, changed files."
-        }
+          "text": "A broken window is an Indicator Of a Compromise. IOC is the digital clue, not the attack itself."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -540,8 +606,9 @@ window.ACRONYM_DATA = {
         "page": "40",
         "hook": {
           "type": "image",
-          "text": "The guest list at the door: allow or deny, line by line."
-        }
+          "text": "Picture a bouncer holding an Access guest List to Control who enters. Think A-C-L, not the guests themselves."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -557,8 +624,9 @@ window.ACRONYM_DATA = {
         "page": "41",
         "hook": {
           "type": "meaning",
-          "text": "Everything on the drive gets encrypted, not just certain files. Think BitLocker or FileVault."
-        }
+          "text": "Full Disk, not just a file: E is the lock (Encryption) covering the entire disk."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0039",
@@ -569,7 +637,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Antivirus grown up: it watches the endpoint, detects bad behavior, and responds (isolates, kills, rolls back)."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -586,7 +655,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "sound",
           "text": "Protects the hips: the body of one Host. It blocks attacks on that single machine."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -603,7 +673,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "\"Fast as a Service\": upload one function and it runs on demand. Also called serverless."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0042",
@@ -613,8 +684,20 @@ window.ACRONYM_DATA = {
         "page": "43",
         "hook": {
           "type": "image",
-          "text": "The waiter between you and the kitchen: an app sends a request and gets data back in a set format."
-        }
+          "text": "An Application and a Programmer shake hands at an Interface, like a waiter taking a standardized order."
+        },
+        "priority": "Medium"
+      },
+      {
+        "id": "ac-0346",
+        "q": "VPC",
+        "a": "Virtual Private Cloud",
+        "detail": "A logically isolated virtual network in a cloud provider environment; uses subnets, routing and access controls.",
+        "hook": {
+          "type": "meaning",
+          "text": "A private network inside a public cloud."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -631,7 +714,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "One physical switch split into separate virtual LANs that can't talk to each other without a router."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0044",
@@ -642,7 +726,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The network's brain (control plane) moves into software, separate from the hardware that forwards traffic."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -659,7 +744,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Your smart fridge, thermostat and doorbell, all online and often with weak default passwords."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0046",
@@ -670,7 +756,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "sound",
           "text": "Sounds like \"SCAry DAta\": the system that supervises and controls a whole power grid or factory."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0047",
@@ -680,8 +767,9 @@ window.ACRONYM_DATA = {
         "page": "45",
         "hook": {
           "type": "meaning",
-          "text": "The controls that run factories, power plants and pipelines. SCADA is one type."
-        }
+          "text": "A factory labeled Industrial has a Control room full of Systems that run the machines."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0048",
@@ -691,8 +779,9 @@ window.ACRONYM_DATA = {
         "page": "45",
         "hook": {
           "type": "meaning",
-          "text": "An operating system that has to answer RIGHT NOW: anti-lock brakes, medical devices, factory robots."
-        }
+          "text": "Real-Time + OS: an Operating System must meet a deadline. Picture a brake pedal that cannot wait."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0049",
@@ -703,7 +792,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "\"HA! It never goes down!\" Redundancy keeps it always up."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -719,8 +809,9 @@ window.ACRONYM_DATA = {
         "page": "48",
         "hook": {
           "type": "meaning",
-          "text": "Its twin only watches. This one sits inline and stops (prevents) the attack."
-        }
+          "text": "IDS Detects; IPS Prevents. Both start with Intrusion and end with System. P = the bouncer who blocks the door."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0051",
@@ -731,7 +822,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "\"I Detect Stuff\": it watches and alerts, but doesn't block anything."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -747,8 +839,9 @@ window.ACRONYM_DATA = {
         "page": "50",
         "hook": {
           "type": "meaning",
-          "text": "An authentication framework you can extend with plug-in methods: -TLS, -TTLS, PEAP and more."
-        }
+          "text": "Extend the Authentication Protocol like a power strip: plug in TLS, TTLS or other methods. E = Extensible."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0053",
@@ -759,7 +852,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "\"No Admission without a Check-up\": a device must pass a health and identity check before it gets on the network."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -775,8 +869,9 @@ window.ACRONYM_DATA = {
         "page": "50",
         "hook": {
           "type": "image",
-          "text": "A receptionist with one public phone number, translating calls to many private extensions inside."
-        }
+          "text": "A Network receptionist Translates your private Address to a public Address. N-A-T: network, address, translation."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0055",
@@ -786,8 +881,9 @@ window.ACRONYM_DATA = {
         "page": "51",
         "hook": {
           "type": "phrase",
-          "text": "A Swiss Army knife: firewall, IPS, antivirus and URL filter, all unified in one box."
-        }
+          "text": "Unify many Threat defenses under one Manager: picture one Swiss Army knife labeled UTM."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0056",
@@ -798,7 +894,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The \"next generation\" of the classic: it understands applications, not just ports."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0057",
@@ -809,7 +906,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "A big dog going \"WAF!\" at the door of your website, barking at SQL injection and XSS."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0058",
@@ -819,8 +917,20 @@ window.ACRONYM_DATA = {
         "page": "51",
         "hook": {
           "type": "meaning",
-          "text": "Any business that takes credit cards must follow this industry standard."
-        }
+          "text": "Split the six letters into two signs: PCI = the Payment Card Industry; DSS = its Data Security rulebook (Standard)."
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0329",
+        "q": "SWG",
+        "a": "Secure Web Gateway",
+        "detail": "Filters and inspects web traffic to enforce policy and help block malicious sites and downloads.",
+        "hook": {
+          "type": "meaning",
+          "text": "A security gate for web traffic."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -837,18 +947,20 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "A private, encrypted tunnel through the public internet."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0060",
         "q": "SSL",
         "a": "Secure Sockets Layer",
-        "detail": "SSL/TLS VPNs use the common SSL/TLS protocol on tcp/443, with almost no firewall issues, from a browser or light client.",
+        "detail": "A legacy cryptographic protocol for securing network communications, superseded by TLS. Modern HTTPS and so-called SSL VPNs generally use TLS; SSL itself is obsolete.",
         "page": "51",
         "hook": {
           "type": "meaning",
-          "text": "The outdated predecessor of TLS. People still use its name for the browser lock."
-        }
+          "text": "Picture a socket with a padlock and a protective Layer around it: Secure + Sockets + Layer. SSL is the older one."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0061",
@@ -859,18 +971,42 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "A wide-area network run by software, picking the best path to cloud apps over any link."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0062",
         "q": "SASE",
         "a": "Secure Access Service Edge",
-        "detail": "A 'next generation' VPN with security technologies in the cloud and SASE clients on all devices - a complete network and security solution.",
+        "detail": "A cloud-delivered architecture combining networking (often SD-WAN) with security services such as secure web gateways, CASB and zero-trust network access. It applies access and security policy close to users and applications.",
         "page": "51",
         "hook": {
           "type": "sound",
           "text": "Say it \"sassy\": a sassy cloud edge that bundles networking and security close to wherever the user is."
-        }
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0328",
+        "q": "RDP",
+        "a": "Remote Desktop Protocol",
+        "detail": "Provides graphical remote access to a computer. Restrict exposure and secure it with strong authentication and access controls.",
+        "hook": {
+          "type": "meaning",
+          "text": "Remote Desktop = control another screen."
+        },
+        "priority": "Medium"
+      },
+      {
+        "id": "ac-0342",
+        "q": "SMB",
+        "a": "Server Message Block",
+        "detail": "A protocol for network file and printer sharing; restrict exposure and use secure versions.",
+        "hook": {
+          "type": "meaning",
+          "text": "SMB shares files; legacy SMB can be risky."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -887,7 +1023,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Any info that points to one specific person: name, SSN, birthdate, address."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0064",
@@ -898,7 +1035,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The H is for Health: medical records, which HIPAA protects."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -914,19 +1052,43 @@ window.ACRONYM_DATA = {
         "page": "53",
         "hook": {
           "type": "meaning",
-          "text": "The modern lock in your browser, which replaced SSL."
-        }
+          "text": "A security guard riding the Transport Layer: TLS protects data traveling between applications. T = Transport, L = Layer."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0066",
         "q": "IPsec",
         "a": "Internet Protocol Security",
-        "detail": "Transport encryption that protects data in transit, commonly used for site-to-site VPN tunnels.",
+        "detail": "A suite of protocols that protects IP packets at the network layer through authentication, integrity and optionally encryption. Commonly used in site-to-site VPNs; supports transport and tunnel modes.",
         "page": "53",
         "hook": {
           "type": "meaning",
           "text": "Security bolted onto the IP layer itself, encrypting every packet. It's the classic site-to-site VPN."
-        }
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0334",
+        "q": "AH",
+        "a": "Authentication Header",
+        "detail": "IPsec protocol providing integrity and origin authentication, but not encryption of the payload.",
+        "hook": {
+          "type": "meaning",
+          "text": "AH authenticates; it does not hide data."
+        },
+        "priority": "Medium"
+      },
+      {
+        "id": "ac-0335",
+        "q": "ESP",
+        "a": "Encapsulating Security Payload",
+        "detail": "IPsec protocol that can encrypt payloads and provide integrity and authentication.",
+        "hook": {
+          "type": "meaning",
+          "text": "ESP protects the payload, including confidentiality."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -943,7 +1105,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "A chicken coop where the hens keep laying eggs right through the storm: keep operations going during a disaster."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -959,8 +1122,9 @@ window.ACRONYM_DATA = {
         "page": "58",
         "hook": {
           "type": "image",
-          "text": "Like the brown delivery truck, it always delivers. Battery power keeps flowing the instant the lights go out."
-        }
+          "text": "UPS keeps the Power UP. The S is the Supply that must be Uninterruptible: imagine a PC still glowing in a blackout."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -969,15 +1133,15 @@ window.ACRONYM_DATA = {
     "page": "59-60",
     "cards": [
       {
-        "id": "ac-0069",
-        "q": "C2C",
-        "a": "Cloud to Cloud",
-        "detail": "A backup approach for cloud infrastructure - always have backups.",
-        "page": "59",
+        "id": "ac-0347",
+        "q": "SED",
+        "a": "Self-Encrypting Drive",
+        "detail": "Storage device that performs encryption internally to protect data at rest.",
         "hook": {
           "type": "meaning",
-          "text": "Backups copied directly from one cloud to another, never touching your own data center."
-        }
+          "text": "The drive encrypts itself."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -994,7 +1158,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The company manages the entire phone or tablet: policies, apps, and remote wipe."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0071",
@@ -1005,7 +1170,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Like BYOB, but you bring your own phone or laptop to the party (work)."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0072",
@@ -1016,7 +1182,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The company owns it, but you're allowed to use it personally. You COPE with both roles on one phone."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0073",
@@ -1027,18 +1194,42 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Choose from the company's menu of approved models. The company still owns it."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0074",
         "q": "PAN",
         "a": "Personal Area Network",
-        "detail": "Bluetooth's high-speed, short-distance network connecting phones, headsets, health monitors, cars, and smartwatches.",
+        "detail": "A short-range network around an individual, connecting devices such as phones, watches and earbuds. Bluetooth is a common wireless PAN technology; PANs are not limited to Bluetooth.",
         "page": "61",
         "hook": {
           "type": "image",
-          "text": "The Bluetooth bubble around you: earbuds, watch and phone."
-        }
+          "text": "Picture yourself standing in a frying PAN with a tiny Personal Area Network of phone, watch and earbuds inside it."
+        },
+        "priority": "Low"
+      },
+      {
+        "id": "ac-0322",
+        "q": "COBO",
+        "a": "Corporate-Owned, Business-Only",
+        "detail": "A company-owned device restricted to business use, unlike COPE, which allows personal use.",
+        "hook": {
+          "type": "meaning",
+          "text": "The last two letters mean Business Only."
+        },
+        "priority": "Medium"
+      },
+      {
+        "id": "ac-0330",
+        "q": "UEM",
+        "a": "Unified Endpoint Management",
+        "detail": "Centrally manages and secures endpoints across device types, including desktops, laptops and mobile devices.",
+        "hook": {
+          "type": "meaning",
+          "text": "Unified = one management platform for endpoints."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -1054,8 +1245,9 @@ window.ACRONYM_DATA = {
         "page": "61",
         "hook": {
           "type": "meaning",
-          "text": "A check that the wireless frame wasn't tampered with on the way."
-        }
+          "text": "A MIC (microphone) repeats a Message; Check its Integrity to make sure nobody changed the words."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0076",
@@ -1066,40 +1258,20 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Everyone gets the same Wi-Fi password ahead of time."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0077",
         "q": "WPA3",
         "a": "Wi-Fi Protected Access 3",
-        "detail": "Introduced in 2018. Uses GCMP (AES with GMAC integrity) and SAE instead of the four-way handshake, so no hash to brute force.",
+        "detail": "The third generation of Wi-Fi Protected Access, introduced in 2018. WPA3-Personal uses SAE instead of WPA2-Personal's PSK-based authentication, making passive offline password guessing much harder; it still uses a four-way handshake to establish session keys. Uses AES-based cipher suites and requires protected management frames.",
         "page": "61",
         "hook": {
           "type": "meaning",
-          "text": "The latest Wi-Fi security: SAE handshake, GCMP encryption, no more offline cracking of the key."
-        }
-      },
-      {
-        "id": "ac-0078",
-        "q": "GCMP",
-        "a": "Galois/Counter Mode Protocol",
-        "detail": "WPA3's block cipher mode - stronger than WPA2. Provides confidentiality with AES and a message integrity check with GMAC.",
-        "page": "61",
-        "hook": {
-          "type": "meaning",
-          "text": "Named after a French mathematician: counter-mode AES with built-in integrity. WPA3's encryption protocol."
-        }
-      },
-      {
-        "id": "ac-0079",
-        "q": "GMAC",
-        "a": "Galois Message Authentication Code",
-        "detail": "Provides the message integrity check in GCMP.",
-        "page": "61",
-        "hook": {
-          "type": "meaning",
-          "text": "The Galois-flavored message authentication code: the integrity part of GCMP."
-        }
+          "text": "A Wi-Fi door marked Protected Access, version 3. The 3 is the generation, not a different acronym from WPA2."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0080",
@@ -1110,7 +1282,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Two equals shaking hands at the same time (the Dragonfly handshake). No hash for an attacker to crack offline."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0081",
@@ -1120,8 +1293,20 @@ window.ACRONYM_DATA = {
         "page": "62",
         "hook": {
           "type": "image",
-          "text": "Draw a circle (radius) around the network: one central server answers \"who are you?\" for every VPN, switch and AP."
-        }
+          "text": "Draw a RADIUS from a central server to a Remote User dialing in for Authentication Service. The D is Dial-in."
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0336",
+        "q": "CCMP",
+        "a": "Counter Mode with Cipher Block Chaining Message Authentication Code Protocol",
+        "detail": "AES-based Wi-Fi protection providing confidentiality and integrity, associated with WPA2.",
+        "hook": {
+          "type": "meaning",
+          "text": "CCMP is the AES protection used by WPA2."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -1129,17 +1314,6 @@ window.ACRONYM_DATA = {
     "domain": "4.0 - Security Operations",
     "page": "62-63",
     "cards": [
-      {
-        "id": "ac-0082",
-        "q": "QA",
-        "a": "Quality Assurance",
-        "detail": "The testing process - 'testing, testing, testing' - in secure coding.",
-        "page": "62",
-        "hook": {
-          "type": "meaning",
-          "text": "The testers who assure quality before release."
-        }
-      },
       {
         "id": "ac-0083",
         "q": "SAST",
@@ -1149,18 +1323,31 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Static means it reads the source code without running it."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0084",
         "q": "UAC",
         "a": "User Account Control",
-        "detail": "A Windows sandboxing feature - applications can't access unrelated resources.",
+        "detail": "A Windows security feature that normally runs applications with standard privileges and prompts for consent or administrator credentials when elevated privileges are needed. It helps prevent unauthorized system changes; it is not an application sandbox.",
         "page": "63",
         "hook": {
           "type": "image",
-          "text": "The Windows pop-up that dims the screen and asks \"Do you want to allow this app to make changes?\""
-        }
+          "text": "Windows asks whether a User Account can take Control of administrator-level changes. Picture that elevation prompt."
+        },
+        "priority": "Low"
+      },
+      {
+        "id": "ac-0326",
+        "q": "OWASP",
+        "a": "Open Worldwide Application Security Project",
+        "detail": "A nonprofit project providing application security guidance, including the OWASP Top 10 web application risk categories.",
+        "hook": {
+          "type": "meaning",
+          "text": "Think OWASP Top 10 = common web application risks."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1172,23 +1359,13 @@ window.ACRONYM_DATA = {
         "id": "ac-0085",
         "q": "CERT",
         "a": "Computer Emergency Response Team",
-        "detail": "Carnegie Mellon's CERT publishes the Basic Fuzzing Framework (BFF).",
+        "detail": "A team that prepares for, coordinates and responds to computer-security incidents. Carnegie Mellon's CERT is a well-known example and publishes the Basic Fuzzing Framework (BFF).",
         "page": "64",
         "hook": {
           "type": "meaning",
-          "text": "The emergency room for cyber incidents, like the one at Carnegie Mellon."
-        }
-      },
-      {
-        "id": "ac-0086",
-        "q": "BFF",
-        "a": "Basic Fuzzing Framework",
-        "detail": "CERT's fuzzing framework for sending random input to applications to find faults.",
-        "page": "64",
-        "hook": {
-          "type": "phrase",
-          "text": "Your fuzzing BFF from Carnegie Mellon's CERT: it throws random junk at apps until they crash."
-        }
+          "text": "Picture an ambulance marked CERT: a Computer Emergency gets a Response Team, not a medical team."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -1204,19 +1381,20 @@ window.ACRONYM_DATA = {
         "page": "65",
         "hook": {
           "type": "meaning",
-          "text": "Intelligence anyone can collect: social media, public records, websites."
-        }
+          "text": "OS + INT: Open Source + Intelligence. Imagine an open newspaper full of intelligence clues."
+        },
+        "priority": "High"
       },
       {
-        "id": "ac-0088",
-        "q": "CTA",
-        "a": "Cyber Threat Alliance",
-        "detail": "An information-sharing organization. Members upload threat intelligence; CTA scores and validates it so other members can extract it.",
-        "page": "65",
+        "id": "ac-0332",
+        "q": "ATT&CK",
+        "a": "Adversarial Tactics, Techniques, and Common Knowledge",
+        "detail": "MITRE knowledge base categorizing adversary behaviors; useful for threat hunting and mapping detection coverage.",
         "hook": {
           "type": "meaning",
-          "text": "Security vendors who ally up to share threat intel with each other."
-        }
+          "text": "Tactics = why; techniques = how."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -1232,8 +1410,9 @@ window.ACRONYM_DATA = {
         "page": "65",
         "hook": {
           "type": "meaning",
-          "text": "The US agency that writes the standards and frameworks (like the CSF and SP 800-series)."
-        }
+          "text": "NIST = National Institute + Standards and Technology. Picture a national laboratory with a ruler (standards) and a computer (technology)."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1250,7 +1429,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "CVE names the flaw. This one scores it from 0 to 10."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1266,19 +1446,9 @@ window.ACRONYM_DATA = {
         "page": "68",
         "hook": {
           "type": "sound",
-          "text": "Sounds like \"SIM\": like your phone's SIM it knows everything. It collects logs from everywhere and correlates them."
-        }
-      },
-      {
-        "id": "ac-0092",
-        "q": "SEM",
-        "a": "Security Information and Event Manager",
-        "detail": "Another name used for a SIEM - it consolidates many different logs into a central database.",
-        "page": "68",
-        "hook": {
-          "type": "meaning",
-          "text": "Half of SIEM: the real-time event-watching half, without the long-term info management."
-        }
+          "text": "SEE 'EM: see Security Information and Events all Managed together. Imagine a dashboard where you can SEE 'EM all."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1294,8 +1464,9 @@ window.ACRONYM_DATA = {
         "page": "69",
         "hook": {
           "type": "meaning",
-          "text": "A common language so different scanners can share and automatically check security content and configs."
-        }
+          "text": "Security Content gets Automated by a common Protocol. Picture scanners following the same security checklist automatically."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0094",
@@ -1305,8 +1476,9 @@ window.ACRONYM_DATA = {
         "page": "69",
         "hook": {
           "type": "meaning",
-          "text": "The nonprofit center that publishes the Benchmarks and the Critical Security Controls."
-        }
+          "text": "A Center devoted to Internet Security: picture a central building handing out hardening benchmarks."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0095",
@@ -1317,7 +1489,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "\"Don't Let it Pass\": stops sensitive data from leaving the organization."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0096",
@@ -1327,8 +1500,9 @@ window.ACRONYM_DATA = {
         "page": "70",
         "hook": {
           "type": "meaning",
-          "text": "The simple protocol monitoring tools use to poll routers and switches for stats. It reads the MIB."
-        }
+          "text": "Simple Network Manager Polls. P really means Protocol: picture a manager polling every network device for its stats."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0097",
@@ -1339,18 +1513,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "\"Men In Black\" files: the database of everything a device knows about itself. SNMP looks things up in it."
-        }
-      },
-      {
-        "id": "ac-0098",
-        "q": "OID",
-        "a": "Object Identifier",
-        "detail": "An entry in the SNMP MIB.",
-        "page": "70",
-        "hook": {
-          "type": "meaning",
-          "text": "The numeric ID of one entry in the MIB, like 1.3.6.1..."
-        }
+        },
+        "priority": "Low"
       }
     ]
   },
@@ -1366,19 +1530,9 @@ window.ACRONYM_DATA = {
         "page": "71",
         "hook": {
           "type": "meaning",
-          "text": "The L is Location: the web address that tells you where something lives."
-        }
-      },
-      {
-        "id": "ac-0100",
-        "q": "URI",
-        "a": "Uniform Resource Identifier",
-        "detail": "Another name for a URL in URL scanning and filtering.",
-        "page": "71",
-        "hook": {
-          "type": "meaning",
-          "text": "The I is Identifier: the broader term. Every web address is one of these."
-        }
+          "text": "UR = Uniform Resource. L = Locator: a map pin showing WHERE the resource lives. URI instead Identifies it."
+        },
+        "priority": "Low"
       }
     ]
   },
@@ -1395,7 +1549,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Linux, security-enhanced by the NSA with mandatory access control."
-        }
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -1412,18 +1567,20 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Like sunscreen protects your skin, this DNS record protects your domain: a list of servers allowed to send your mail."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0103",
         "q": "DKIM",
-        "a": "Domain Keys Identified Mail",
+        "a": "DomainKeys Identified Mail",
         "detail": "The mail server digitally signs all outgoing mail; receivers validate it with the public key in the DKIM DNS TXT record.",
         "page": "73",
         "hook": {
           "type": "meaning",
           "text": "Outgoing mail gets a digital signature made with keys, and the public key is published in the domain's DNS."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0104",
@@ -1433,8 +1590,9 @@ window.ACRONYM_DATA = {
         "page": "73",
         "hook": {
           "type": "meaning",
-          "text": "The boss of SPF and DKIM: tells receivers what to do when mail fails them, and reports back."
-        }
+          "text": "DM + ARC: Domain-based Message + Authentication, Reporting, Conformance. Picture a mail arch checking identity, sending a report, and enforcing policy."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1451,18 +1609,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Raises an alarm when an important file's integrity changes."
-        }
-      },
-      {
-        "id": "ac-0106",
-        "q": "SFC",
-        "a": "System File Checker",
-        "detail": "The Windows file integrity monitoring tool.",
-        "page": "73",
-        "hook": {
-          "type": "meaning",
-          "text": "Windows' sfc /scannow: checks system files and repairs any that are corrupted."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1479,7 +1627,30 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "EDR extended beyond the endpoint to network, cloud and email, all correlated together."
-        }
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0345",
+        "q": "UBA",
+        "a": "User Behavior Analytics",
+        "detail": "Analyzes user activity for anomalies such as unusual access patterns; UEBA extends analysis to entities such as devices.",
+        "hook": {
+          "type": "meaning",
+          "text": "UBA = unusual user behavior; UEBA adds entities."
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0348",
+        "q": "PUP",
+        "a": "Potentially Unwanted Program",
+        "detail": "Software that may be unwanted or risky, such as adware or bundled applications, even if not clearly malicious.",
+        "hook": {
+          "type": "meaning",
+          "text": "Unwanted does not always mean malware."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -1496,7 +1667,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "sound",
           "text": "\"I am\": who I am, and what I'm allowed to access."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0109",
@@ -1507,7 +1679,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Log in once, get into many apps."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0110",
@@ -1518,18 +1691,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The lightweight way to look things up in a directory like Active Directory (port 389)."
-        }
-      },
-      {
-        "id": "ac-0111",
-        "q": "ITU",
-        "a": "International Telecommunications Union",
-        "detail": "Wrote the X.500 directory specification.",
-        "page": "76",
-        "hook": {
-          "type": "meaning",
-          "text": "The UN's telecom agency behind the X.500 directory and X.509 certificate standards."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0112",
@@ -1540,7 +1703,52 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "sound",
           "text": "Say it \"Sam-el\": Sam vouches for you in an XML assertion so another website lets you in."
-        }
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0323",
+        "q": "IdP",
+        "a": "Identity Provider",
+        "detail": "A service that verifies a user's identity and provides identity assertions or tokens to other services in federated authentication.",
+        "hook": {
+          "type": "meaning",
+          "text": "The IdP vouches for who you are."
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0325",
+        "q": "OAuth",
+        "a": "Open Authorization",
+        "detail": "A delegated authorization framework that lets an application receive limited access to a resource without sharing the user's password. OAuth alone is not an authentication protocol.",
+        "hook": {
+          "type": "meaning",
+          "text": "OAuth grants access; OIDC adds identity."
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0337",
+        "q": "CHAP",
+        "a": "Challenge Handshake Authentication Protocol",
+        "detail": "Legacy challenge-response authentication protocol; avoids sending a plaintext password but is not a modern strong authentication choice.",
+        "hook": {
+          "type": "meaning",
+          "text": "Challenge, response, verification."
+        },
+        "priority": "Medium"
+      },
+      {
+        "id": "ac-0343",
+        "q": "NTLM",
+        "a": "NT LAN Manager",
+        "detail": "Legacy Windows challenge-response authentication protocol. Kerberos is generally preferred in modern Active Directory environments.",
+        "hook": {
+          "type": "meaning",
+          "text": "NTLM = older Windows authentication."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -1551,13 +1759,14 @@ window.ACRONYM_DATA = {
       {
         "id": "ac-0113",
         "q": "MAC",
-        "a": "Mandatory Access Control / Media Access Control",
-        "detail": "The OS limits operations based on security clearance labels (confidential, secret, top secret). The administrator decides; users can't change it. Also: Media Access Control - the data-link layer addressing used by Ethernet and Wi-Fi devices, commonly used for local network delivery, device identification, and filtering.",
+        "a": "Mandatory Access Control / Media Access Control / Message Authentication Code",
+        "detail": "The OS limits operations based on security clearance labels (confidential, secret, top secret). The administrator decides; users can't change it. Also: Media Access Control - the data-link layer addressing used by Ethernet and Wi-Fi devices, commonly used for local network delivery, device identification, and filtering. Also: Message Authentication Code — a keyed cryptographic tag for verifying message integrity and authenticity.",
         "page": "77",
         "hook": {
           "type": "meaning",
-          "text": "Two meanings: access the system forces based on labels (you can't change it), and the hardware address burned into a network card."
-        }
+          "text": "Three meanings: Mandatory = clearance labels; Media = network hardware address; Message = keyed integrity tag."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0114",
@@ -1568,18 +1777,20 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The owner decides, at their own discretion, who gets access."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0115",
         "q": "RBAC",
-        "a": "Role-based access control",
-        "detail": "Access based on your role in the organization (manager, team lead). Rights are gained implicitly; Windows uses Groups.",
+        "a": "Role-based Access Control / Rule-based Access Control",
+        "detail": "Access based on your role in the organization (manager, team lead). Rights are gained implicitly; Windows uses Groups. Rule-based access control instead evaluates rules or conditions, such as time or network restrictions.",
         "page": "77",
         "hook": {
           "type": "meaning",
-          "text": "Access based on your job role (Manager, Clerk), usually through groups."
-        }
+          "text": "Role = job; Rule = condition."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0116",
@@ -1590,7 +1801,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Lots of attributes (who, where, when, what device) all feed into the access decision."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1607,7 +1819,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "More than one type: something you know, have, or are."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0118",
@@ -1617,8 +1830,64 @@ window.ACRONYM_DATA = {
         "page": "78",
         "hook": {
           "type": "meaning",
-          "text": "The number only you know, typed into an ATM."
-        }
+          "text": "A PIN is your Personal IDentification Number: picture pinning a number badge to yourself before using an ATM."
+        },
+        "priority": "Medium"
+      },
+      {
+        "id": "ac-0319",
+        "q": "2FA",
+        "a": "Two-Factor Authentication",
+        "detail": "Authentication using two distinct factor types, such as a password and a physical security key. A subset of MFA.",
+        "hook": {
+          "type": "meaning",
+          "text": "Two factors, not two passwords."
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0338",
+        "q": "OTP",
+        "a": "One-Time Password",
+        "detail": "A code intended for one use or short validity, generated by a token or authentication service. HOTP uses a counter; TOTP uses time.",
+        "hook": {
+          "type": "meaning",
+          "text": "One code, one use."
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0339",
+        "q": "FAR",
+        "a": "False Acceptance Rate",
+        "detail": "The rate at which a biometric system incorrectly accepts an unauthorized person.",
+        "hook": {
+          "type": "meaning",
+          "text": "False Accept = wrong person gets in."
+        },
+        "priority": "Medium"
+      },
+      {
+        "id": "ac-0340",
+        "q": "FRR",
+        "a": "False Rejection Rate",
+        "detail": "The rate at which a biometric system incorrectly rejects an authorized person.",
+        "hook": {
+          "type": "meaning",
+          "text": "False Reject = right person gets blocked."
+        },
+        "priority": "Medium"
+      },
+      {
+        "id": "ac-0341",
+        "q": "PIV",
+        "a": "Personal Identity Verification",
+        "detail": "A federal identity credential standard used with smart cards and certificates for authentication.",
+        "hook": {
+          "type": "meaning",
+          "text": "PIV is a government identity smart card credential."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -1630,12 +1899,13 @@ window.ACRONYM_DATA = {
         "id": "ac-0119",
         "q": "ESI",
         "a": "Electronically stored information",
-        "detail": "Data preserved in a separate repository during a legal hold, with unique workflow and retention requirements.",
+        "detail": "Information stored electronically, including email, documents, messages, databases and logs. In litigation, ESI may be preserved under a legal hold and collected during e-discovery.",
         "page": "82",
         "hook": {
           "type": "meaning",
-          "text": "Email, files and logs: what legal holds and e-discovery collect."
-        }
+          "text": "Electronic evidence Stored as Information: imagine a lawyer placing email, files and logs in a digital evidence locker."
+        },
+        "priority": "Low"
       }
     ]
   },
@@ -1651,8 +1921,9 @@ window.ACRONYM_DATA = {
         "page": "84",
         "hook": {
           "type": "meaning",
-          "text": "The rules for what you're allowed to do on company systems."
-        }
+          "text": "Acceptable Use? Policy. Picture an AUP sign above your work computer listing what is acceptable."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0121",
@@ -1663,7 +1934,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Plan, code, test, deploy, maintain: a cycle for building software."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1680,7 +1952,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The global standards body behind 27001. The name comes from the Greek \"isos\", meaning equal."
-        }
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -1697,7 +1970,19 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Your SOC soars: orchestration and automation let the response fly without manual clicks."
-        }
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0350",
+        "q": "SOP",
+        "a": "Standard Operating Procedure",
+        "detail": "A documented sequence of steps for consistently performing a task, such as handling alerts or provisioning accounts.",
+        "hook": {
+          "type": "meaning",
+          "text": "Standard steps for operations."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1714,7 +1999,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "Keep the company's financial SOX clean: US rules for public companies' financial reporting, passed after Enron."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0125",
@@ -1724,8 +2010,9 @@ window.ACRONYM_DATA = {
         "page": "87",
         "hook": {
           "type": "meaning",
-          "text": "US law protecting health info (PHI). Spelling tip: one P, two A's."
-        }
+          "text": "HIP + AA: Health Insurance Portability + Accountability Act. Picture carrying your health insurance on your HIP, with two A stamps (Accountability Act)."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1737,23 +2024,25 @@ window.ACRONYM_DATA = {
         "id": "ac-0126",
         "q": "ARO",
         "a": "Annualized Rate of Occurrence",
-        "detail": "How likely an event is to happen in a year - e.g., a hurricane in Florida vs. Montana. ALE = ARO x SLE.",
+        "detail": "The expected number of occurrences of an event per year. For example, one event every five years gives ARO = 0.2; four events per year gives ARO = 4. ALE = ARO x SLE.",
         "page": "88",
         "hook": {
           "type": "meaning",
-          "text": "How many times a year this is expected to happen."
-        }
+          "text": "Annualized = per year; Rate of Occurrence = how often. Picture tally marks on a yearly calendar, even fractions of an event."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0127",
         "q": "AV",
-        "a": "Asset value",
-        "detail": "The value of an asset to the organization, including its cost, effect on sales, and potential regulatory fines. SLE = AV x EF.",
+        "a": "Asset Value / Antivirus",
+        "detail": "The value of an asset to the organization, including its cost, effect on sales, and potential regulatory fines. SLE = AV x EF. In endpoint security, AV can also mean antivirus, software that detects and helps prevent malware.",
         "page": "88",
         "hook": {
           "type": "meaning",
-          "text": "What the thing is worth, in dollars."
-        }
+          "text": "Risk equation: asset value in dollars. Endpoint security: antivirus."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0128",
@@ -1764,7 +2053,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The percentage of the asset you lose in one incident."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0129",
@@ -1775,7 +2065,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "AV × EF: the cost of ONE incident."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0130",
@@ -1786,7 +2077,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "SLE × ARO: the yearly bill. Buy everyone an ale every year."
-        }
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1803,7 +2095,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "TIME: how long until we're back up and running."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0132",
@@ -1814,7 +2107,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "POINT: how far back the last good data is, meaning how much data you can afford to lose."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0133",
@@ -1824,8 +2118,9 @@ window.ACRONYM_DATA = {
         "page": "89",
         "hook": {
           "type": "meaning",
-          "text": "On average, how long it takes to fix the thing once it breaks."
-        }
+          "text": "MT = Mean Time. TR = To Repair: start a stopwatch at the breakdown and stop it at the fix. R = Repair."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0134",
@@ -1835,8 +2130,20 @@ window.ACRONYM_DATA = {
         "page": "89",
         "hook": {
           "type": "meaning",
-          "text": "The average running time between breakdowns, for things you repair."
-        }
+          "text": "MT = Mean Time. BF = Between Failures: measure the running time from one failure to the next, not the repair time."
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0321",
+        "q": "BIA",
+        "a": "Business Impact Analysis",
+        "detail": "Identifies critical business functions and the consequences of disruptions, helping set recovery priorities and targets such as RTO and RPO.",
+        "hook": {
+          "type": "meaning",
+          "text": "Impact first; recovery targets follow."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1853,29 +2160,32 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "A contract's promised uptime and response times, with penalties if they're missed."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0136",
         "q": "MOU",
         "a": "Memorandum of Understanding",
-        "detail": "Both sides agree in general - usually common goals. An informal letter of intent, not a signed contract.",
+        "detail": "A written statement of shared understanding, goals and intended cooperation between parties. It is often nonbinding, but enforceability depends on its wording and applicable law.",
         "page": "91",
         "hook": {
           "type": "meaning",
-          "text": "\"We understand each other\": an informal letter of intent, not legally binding."
-        }
+          "text": "MOU = Memorandum Of Understanding: picture two parties saying \"we understand our shared goals\" before spelling out specific commitments in an MOA."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0137",
         "q": "MOA",
         "a": "Memorandum of Agreement",
-        "detail": "The next step above an MOU - both sides conditionally agree to the objectives. May not contain legally enforceable promises.",
+        "detail": "A written agreement specifying parties' agreed responsibilities, objectives and commitments. Often more specific than an MOU; whether it is legally binding depends on its terms and applicable law.",
         "page": "91",
         "hook": {
           "type": "meaning",
           "text": "One step up from \"understanding\": both sides agree to specific roles and duties, but it's still not a full contract."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0138",
@@ -1886,7 +2196,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The master contract. Future SOWs and work orders hang off it."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0139",
@@ -1897,18 +2208,20 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "What you SOW you reap: exactly what work will be done, by when, and for how much."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0140",
         "q": "WO",
         "a": "Work order",
-        "detail": "Another name for a statement of work - the specific list of items to be completed under an MSA.",
+        "detail": "An authorization or instruction to perform a specific task or service, often under an MSA. A SOW describes the scope and deliverables; a work order directs or authorizes the work.",
         "page": "91",
         "hook": {
           "type": "meaning",
-          "text": "One specific task ordered under the master agreement."
-        }
+          "text": "A WO is a Work Order: picture a boss handing you a slip ORDERING one specific piece of WORK."
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0141",
@@ -1919,18 +2232,20 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "You agree to keep the secrets secret."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0142",
         "q": "BPA",
-        "a": "Business Partners Agreement / Business Process Analysis",
-        "detail": "An agreement for going into business together - owner stake, financial contract, decision-making, and contingencies like disaster recovery. Also: Business Process Analysis - a structured review of how a business process works and how it can improve, commonly used to identify process risks, controls, and inefficiencies.",
+        "a": "Business Partners Agreement",
+        "detail": "An agreement for going into business together - owner stake, financial contract, decision-making, and contingencies like disaster recovery.",
         "page": "91",
         "hook": {
           "type": "meaning",
-          "text": "Two meanings: an agreement between partners about who owns what, and the analysis of how a business process actually works."
-        }
+          "text": "Partners agree on ownership, responsibilities and obligations."
+        },
+        "priority": "High"
       }
     ]
   },
@@ -1946,19 +2261,9 @@ window.ACRONYM_DATA = {
         "page": "92",
         "hook": {
           "type": "meaning",
-          "text": "US law: financial institutions must protect customer data and explain their privacy practices."
-        }
-      },
-      {
-        "id": "ac-0144",
-        "q": "CCO",
-        "a": "Central Compliance Officer",
-        "detail": "In large organizations, the person who monitors and reports on organizational compliance efforts.",
-        "page": "92",
-        "hook": {
-          "type": "meaning",
-          "text": "The officer in charge of making sure the organization follows the rules."
-        }
+          "text": "G-L-B: three surnames on a bank vault (Gramm, Leach, Bliley). A = Act; their law protects financial customer information."
+        },
+        "priority": "Low"
       }
     ]
   },
@@ -1975,7 +2280,19 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The EU privacy law: consent, breach notice, the right to be forgotten."
-        }
+        },
+        "priority": "High"
+      },
+      {
+        "id": "ac-0344",
+        "q": "DPO",
+        "a": "Data Protection Officer",
+        "detail": "A role responsible for advising on data protection and monitoring privacy compliance; the title may also be called Data Privacy Officer in study materials.",
+        "hook": {
+          "type": "meaning",
+          "text": "DPO focuses on protecting personal data."
+        },
+        "priority": "Medium"
       }
     ]
   },
@@ -1989,8 +2306,9 @@ window.ACRONYM_DATA = {
         "detail": "A symmetric block-cipher standard for protecting data using the same secret key to encrypt and decrypt. Commonly used for full-disk encryption, Wi-Fi protection, VPNs, and encrypted files.",
         "hook": {
           "type": "meaning",
-          "text": "Today's go-to symmetric cipher: 128-, 192- or 256-bit keys."
-        }
+          "text": "Picture the gold Standard of Advanced Encryption: one key locks and unlocks the same safe. AES = the symmetric standard."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0147",
@@ -2000,7 +2318,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Machines that learn and reason, and that attackers and defenders both now use."
-        }
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0148",
@@ -2009,8 +2328,9 @@ window.ACRONYM_DATA = {
         "detail": "A network device that provides wireless clients access to a wired network. Commonly used to provide Wi-Fi connectivity.",
         "hook": {
           "type": "meaning",
-          "text": "The box on the ceiling that wireless devices connect to."
-        }
+          "text": "A wireless Access Point is the point where you gain Access. Picture a Wi-Fi access door on the ceiling."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0149",
@@ -2020,7 +2340,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Shuffles where things load in memory every time, like moving the furniture so a burglar can't find anything in the dark."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0150",
@@ -2029,8 +2350,9 @@ window.ACRONYM_DATA = {
         "detail": "A plan for maintaining or restoring critical business functions during disruption. Commonly used to guide continuity actions during outages or disasters.",
         "hook": {
           "type": "meaning",
-          "text": "Keeping the BUSINESS running during and after a disaster."
-        }
+          "text": "Business Continues, Plan activated. BCP keeps the business working; DRP gets damaged IT back."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0151",
@@ -2040,17 +2362,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The old basic firmware that starts the PC and handles input and output. UEFI replaced it."
-        }
-      },
-      {
-        "id": "ac-0152",
-        "q": "BSSID",
-        "a": "Basic Service Set Identifier",
-        "detail": "The identifier for a specific wireless access point radio, usually its MAC address. Commonly used to distinguish Wi-Fi access points and troubleshoot wireless networks.",
-        "hook": {
-          "type": "meaning",
-          "text": "The access point's MAC address. The extra B makes it Basic, the hardware ID, as opposed to the network name."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0153",
@@ -2059,8 +2372,9 @@ window.ACRONYM_DATA = {
         "detail": "A challenge intended to distinguish human users from automated bots. Commonly used on login, registration, and web-form pages to reduce automated abuse.",
         "hook": {
           "type": "sound",
-          "text": "Sounds like \"capture\": it captures bots by testing whether you're a human or a computer."
-        }
+          "text": "CAP = Completely Automated Public; T = Turing test; C-H-A = Computers and Humans Apart. A CAPTCHA captures bots by telling the two apart."
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0154",
@@ -2069,8 +2383,9 @@ window.ACRONYM_DATA = {
         "detail": "A security control point between users and cloud services that provides visibility and policy enforcement. Commonly used to govern SaaS use, data protection, and shadow IT.",
         "hook": {
           "type": "sound",
-          "text": "Say it \"cas-bee\": a bee buzzing between your users and the cloud apps, enforcing your security policy."
-        }
+          "text": "Picture a CASB security Broker standing between your Cloud Access and the cloud apps: a gatekeeper who enforces Security."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0155",
@@ -2079,18 +2394,9 @@ window.ACRONYM_DATA = {
         "detail": "A block-cipher mode that chains each plaintext block to the previous ciphertext block. Encountered in older encryption implementations; requires careful IV and integrity handling.",
         "hook": {
           "type": "meaning",
-          "text": "Each block is XORed with the previous ciphertext block, chaining them together."
-        }
-      },
-      {
-        "id": "ac-0156",
-        "q": "CER",
-        "a": "Certificate Enrollment Request",
-        "detail": "A request file used to obtain a digital certificate from a certificate authority. Commonly used in PKI certificate enrollment workflows.",
-        "hook": {
-          "type": "meaning",
-          "text": "Enrolling means asking a CA to issue you a certificate."
-        }
+          "text": "Picture a chain of Cipher Blocks: each block links to the previous ciphertext. C-B-C = Cipher Block Chaining."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0157",
@@ -2099,8 +2405,9 @@ window.ACRONYM_DATA = {
         "detail": "A team responsible for preparing for, responding to, and recovering from cybersecurity incidents. Commonly used for incident coordination, triage, containment, and lessons learned.",
         "hook": {
           "type": "sound",
-          "text": "Sounds like CERT: the team that responds to computer incidents."
-        }
+          "text": "CIRT responds to an Incident; CERT responds to an Emergency. Both are Computer Response Teams."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0158",
@@ -2109,18 +2416,9 @@ window.ACRONYM_DATA = {
         "detail": "The senior executive responsible for an organization's information-security program. Commonly used as the accountable security leadership role.",
         "hook": {
           "type": "meaning",
-          "text": "The executive at the top of information security."
-        }
-      },
-      {
-        "id": "ac-0159",
-        "q": "CMS",
-        "a": "Content Management System",
-        "detail": "Software used to create, manage, and publish digital content. Commonly used for websites, portals, and intranets.",
-        "hook": {
-          "type": "meaning",
-          "text": "WordPress and the like: manage a website's content without writing code."
-        }
+          "text": "Chief + Information Security + Officer. Picture the executive wearing a badge marked Chief of Info Security, not the Chief Information Officer (CIO)."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0160",
@@ -2129,8 +2427,9 @@ window.ACRONYM_DATA = {
         "detail": "A documented approach for responding to an interruption of operations or systems. Commonly used for IT service recovery and operational continuity.",
         "hook": {
           "type": "meaning",
-          "text": "Plan B, for when things don't go to plan."
-        }
+          "text": "A Contingency is a possible unexpected event. Picture a backup Plan labeled 'In Case Of Emergency'."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0161",
@@ -2140,17 +2439,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "AWS, Azure, Google Cloud: the companies that provide cloud services."
-        }
-      },
-      {
-        "id": "ac-0162",
-        "q": "CTM",
-        "a": "Continuous Threat Monitoring",
-        "detail": "Ongoing collection and analysis of security signals to identify threats. Commonly used in SOC monitoring and detection programs.",
-        "hook": {
-          "type": "meaning",
-          "text": "Watching for threats all the time, not just at audit time."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0163",
@@ -2159,8 +2449,9 @@ window.ACRONYM_DATA = {
         "detail": "A protocol that automatically assigns IP configuration to network clients. Commonly used to provide IP addresses, gateways, DNS servers, and leases.",
         "hook": {
           "type": "meaning",
-          "text": "Automatically (dynamically) hands each host an IP address and settings."
-        }
+          "text": "D = Dynamic (automatic), H = Host (your PC), C = Configuration (IP settings), P = Protocol. Picture a router automatically handing your PC its network settings."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0164",
@@ -2170,7 +2461,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Key exchange with temporary (ephemeral) keys every session, which gives perfect forward secrecy."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0165",
@@ -2180,7 +2472,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "The no-man's land between the internet and your internal network, where public servers live."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0166",
@@ -2189,8 +2482,9 @@ window.ACRONYM_DATA = {
         "detail": "A distributed service that translates domain names into IP addresses and other records. Commonly used for name resolution; also a target for spoofing and tunneling.",
         "hook": {
           "type": "image",
-          "text": "The phone book of the internet: it turns names into IP addresses."
-        }
+          "text": "Domain Names in, IP addresses out: picture a phone book with a Domain Name on every line. S is the System doing the lookup."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0167",
@@ -2200,7 +2494,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Security extensions for the internet's phone book: records are digitally signed so they can't be spoofed."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0168",
@@ -2210,7 +2505,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "How IT recovers after a disaster. BCP keeps the business going while it does."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0169",
@@ -2220,7 +2516,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The US government's algorithm for signing, not encrypting."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0170",
@@ -2229,8 +2526,9 @@ window.ACRONYM_DATA = {
         "detail": "A request by an individual to exercise privacy rights related to their personal data. Commonly used in privacy compliance workflows.",
         "hook": {
           "type": "meaning",
-          "text": "A person (the subject of the data) asks to see, correct or delete their data, as GDPR allows."
-        }
+          "text": "A Data Subject is the person the data describes. Picture that person submitting a Request to see or correct it."
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0171",
@@ -2240,7 +2538,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Each block is looked up the same way, like in a codebook, so identical blocks give identical output. Picture the famous penguin image still visible after encryption."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0172",
@@ -2249,8 +2548,9 @@ window.ACRONYM_DATA = {
         "detail": "Public-key cryptography based on elliptic-curve mathematics. Commonly used for efficient key exchange, digital signatures, and mobile/embedded systems.",
         "hook": {
           "type": "meaning",
-          "text": "Math on curves: smaller keys with the same strength, great for phones and IoT."
-        }
+          "text": "Draw an Elliptic Curve with a padlock on it: Cryptography using the curve, not RSA's factoring."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0173",
@@ -2260,7 +2560,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Curve + temporary-key Diffie-Hellman: fast key exchange with forward secrecy."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0174",
@@ -2270,47 +2571,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Curve + DSA: digital signatures using elliptic curves."
-        }
-      },
-      {
-        "id": "ac-0175",
-        "q": "EOS",
-        "a": "End of Support",
-        "detail": "The date or status after which a vendor no longer provides technical support or security updates. Commonly used to identify systems that require replacement, isolation, or compensating controls.",
-        "hook": {
-          "type": "meaning",
-          "text": "The vendor stops supporting it: no more updates or help."
-        }
-      },
-      {
-        "id": "ac-0176",
-        "q": "ERP",
-        "a": "Enterprise Resource Planning",
-        "detail": "Business software that integrates core organizational processes such as finance, supply chain, and HR. Commonly used as a high-value enterprise application requiring strong access controls.",
-        "hook": {
-          "type": "meaning",
-          "text": "One big system (like SAP) that plans all of the enterprise's resources: finance, HR, supply chain."
-        }
-      },
-      {
-        "id": "ac-0177",
-        "q": "ESN",
-        "a": "Electronic Serial Number",
-        "detail": "A unique identifier assigned to certain electronic or mobile devices. Commonly used for device inventory and mobile-service identification.",
-        "hook": {
-          "type": "meaning",
-          "text": "The unique serial number burned into a mobile device."
-        }
-      },
-      {
-        "id": "ac-0178",
-        "q": "FACL",
-        "a": "File System Access Control List",
-        "detail": "An ACL that controls permissions to files and directories. Commonly used to restrict read, write, execute, and modify access.",
-        "hook": {
-          "type": "meaning",
-          "text": "Per-file access lists in Linux (getfacl and setfacl), finer-grained than owner/group/other."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0179",
@@ -2320,7 +2582,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The classic way to move files, sent in clear text on ports 20/21."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0180",
@@ -2330,7 +2593,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Old file transfer + S for an SSL/TLS layer. Don't mix it up with the SSH-based one."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0181",
@@ -2340,7 +2604,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Counter mode plus built-in authentication: fast, and everywhere in TLS."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0182",
@@ -2350,17 +2615,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Windows settings pushed to groups of users or computers through Active Directory."
-        }
-      },
-      {
-        "id": "ac-0183",
-        "q": "GPS",
-        "a": "Global Positioning System",
-        "detail": "A satellite-based system used to determine location and time. Commonly used in mobile devices; location data can be a privacy and tracking concern.",
-        "hook": {
-          "type": "meaning",
-          "text": "Satellites telling your phone where it is, which is also used for geofencing."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0184",
@@ -2370,27 +2626,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Three pillars: run it well, manage risk, follow the rules."
-        }
-      },
-      {
-        "id": "ac-0185",
-        "q": "GRE",
-        "a": "Generic Routing Encapsulation",
-        "detail": "A tunneling protocol that encapsulates packets inside other IP packets. Commonly used to create tunnels; often paired with IPsec for confidentiality.",
-        "hook": {
-          "type": "meaning",
-          "text": "A generic tunnel that wraps one packet inside another. It has no encryption on its own."
-        }
-      },
-      {
-        "id": "ac-0186",
-        "q": "HDD",
-        "a": "Hard Disk Drive",
-        "detail": "A storage device that uses magnetic disks and moving parts. Commonly used in endpoints and servers; can require secure sanitization at disposal.",
-        "hook": {
-          "type": "image",
-          "text": "Spinning platters and a moving arm: an old-school drive."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0187",
@@ -2400,7 +2637,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Watches one host and alerts, but doesn't block."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0188",
@@ -2410,7 +2648,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "A hash mixed with a secret key, which proves both integrity and who sent it."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0189",
@@ -2420,17 +2659,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "One-time codes driven by a counter: the code changes each time you press the button. The H stands for HMAC."
-        }
-      },
-      {
-        "id": "ac-0190",
-        "q": "HTML",
-        "a": "Hypertext Markup Language",
-        "detail": "The standard markup language used to structure web pages. Commonly used in web applications; unsafe input handling can contribute to XSS.",
-        "hook": {
-          "type": "meaning",
-          "text": "The markup language web pages are written in, with tags like <p> and <a>."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0191",
@@ -2440,7 +2670,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "How browsers talk to web servers, in clear text on port 80."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0192",
@@ -2450,7 +2681,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The same web protocol plus S for TLS, on port 443."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0193",
@@ -2460,7 +2692,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Pizza analogy: you rent the kitchen. You bring the OS, apps and data yourself."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0194",
@@ -2470,7 +2703,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Servers and networks defined in code files, for repeatable, automated deployments."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0195",
@@ -2479,38 +2713,9 @@ window.ACRONYM_DATA = {
         "detail": "A network-layer protocol used for diagnostics and error reporting. Commonly used by ping and traceroute; can be filtered to reduce abuse.",
         "hook": {
           "type": "meaning",
-          "text": "Ping and traceroute: control and error messages, not user data."
-        }
-      },
-      {
-        "id": "ac-0196",
-        "q": "IDE",
-        "a": "Integrated Development Environment",
-        "detail": "Software that provides tools for writing, testing, and debugging code. Commonly used by developers; extensions and other dependencies can create supply-chain risk.",
-        "hook": {
-          "type": "meaning",
-          "text": "The programmer's all-in-one workspace: editor, compiler and debugger integrated."
-        }
-      },
-      {
-        "id": "ac-0197",
-        "q": "IDF",
-        "a": "Intermediate Distribution Frame",
-        "detail": "A telecommunications room that distributes network connections to a local area. Commonly used in building network infrastructure.",
-        "hook": {
-          "type": "meaning",
-          "text": "The wiring closet on each floor, which links back to the main one."
-        }
-      },
-      {
-        "id": "ac-0198",
-        "q": "IEEE",
-        "a": "Institute of Electrical and Electronics Engineers",
-        "detail": "A professional organization that publishes technical standards, including networking standards. Commonly used as the standards body behind technologies such as 802.1X and 802.11.",
-        "hook": {
-          "type": "sound",
-          "text": "Say it \"eye-triple-E\": the folks who write the 802.11 (Wi-Fi) and 802.1X standards."
-        }
+          "text": "Internet Control Messages travel by Protocol: picture a ping echo and an error sign reporting network problems."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0199",
@@ -2519,18 +2724,9 @@ window.ACRONYM_DATA = {
         "detail": "A protocol used to negotiate security associations and keys for IPsec. Commonly used when establishing IPsec VPN tunnels.",
         "hook": {
           "type": "image",
-          "text": "Ike shakes hands to agree on the keys for IPsec."
-        }
-      },
-      {
-        "id": "ac-0200",
-        "q": "IM",
-        "a": "Instant Messaging",
-        "detail": "Real-time text communication between users. Commonly used for collaboration; can be a vector for phishing and data leakage.",
-        "hook": {
-          "type": "meaning",
-          "text": "Chat messages that arrive instantly."
-        }
+          "text": "IKE shakes hands to Exchange Keys over the Internet. I-K-E is the setup for IPsec, not the encrypted tunnel itself."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0201",
@@ -2539,18 +2735,9 @@ window.ACRONYM_DATA = {
         "detail": "An email protocol that keeps messages on the mail server for synchronized access. Commonly used by email clients that access mail from multiple devices.",
         "hook": {
           "type": "meaning",
-          "text": "Mail stays on the server and syncs across all your devices (port 143, or 993 secure)."
-        }
-      },
-      {
-        "id": "ac-0202",
-        "q": "IP",
-        "a": "Internet Protocol",
-        "detail": "The network-layer protocol that addresses and routes packets across networks. Commonly used as the foundation of modern networking.",
-        "hook": {
-          "type": "meaning",
-          "text": "The addressing protocol every packet on the internet uses."
-        }
+          "text": "I'M Accessing Mail: I = Internet, M = Message, A = Access, P = Protocol. Picture three devices reading the same mailbox without emptying it."
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0203",
@@ -2560,17 +2747,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "What you do when an incident happens."
-        }
-      },
-      {
-        "id": "ac-0204",
-        "q": "IRC",
-        "a": "Internet Relay Chat",
-        "detail": "A text-based chat protocol. Commonly encountered in legacy communications and malware command-and-control discussions.",
-        "hook": {
-          "type": "meaning",
-          "text": "Old-school chat rooms, and a classic botnet command-and-control channel."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0205",
@@ -2580,7 +2758,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The written playbook for responding to incidents."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0206",
@@ -2589,18 +2768,9 @@ window.ACRONYM_DATA = {
         "detail": "An agreement defining the security requirements for a connection between systems or organizations. Commonly used to document authorized system interconnections.",
         "hook": {
           "type": "meaning",
-          "text": "The security rules for connecting two organizations' networks to each other."
-        }
-      },
-      {
-        "id": "ac-0207",
-        "q": "ISP",
-        "a": "Internet Service Provider",
-        "detail": "An organization that provides connectivity to the Internet. Commonly used for public internet access, DNS, and upstream network services.",
-        "hook": {
-          "type": "meaning",
-          "text": "The company you pay for your internet connection."
-        }
+          "text": "Two organizations sign an Agreement about the Security of their Interconnection. Picture a contract across a network bridge."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0208",
@@ -2610,7 +2780,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Like an IV drip starting the treatment: a random starting value, so the same plaintext never encrypts the same way twice."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0209",
@@ -2620,17 +2791,19 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Admin rights given only when needed, then taken away automatically."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0210",
         "q": "JWT",
         "a": "JSON Web Token",
-        "detail": "A compact, signed token format that carries claims between parties. Commonly used in web and API authentication/authorization.",
+        "detail": "A compact JSON-based format for carrying claims between parties, commonly used for authentication and authorization. JWTs may be signed, MAC-protected, encrypted or unsecured; a receiver must validate the token and relevant claims before trusting them.",
         "hook": {
           "type": "sound",
-          "text": "Say it \"jot\": a signed note of claims, jotted down in JSON, that proves who you are."
-        }
+          "text": "J-W-T: a JSON note wrapped as a Web Token. Imagine a ticket containing claims that the receiving app must verify."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0211",
@@ -2639,8 +2812,9 @@ window.ACRONYM_DATA = {
         "detail": "A service that issues tickets and session keys in Kerberos authentication. Commonly used in Active Directory Kerberos environments.",
         "hook": {
           "type": "meaning",
-          "text": "Kerberos' ticket office, which hands out the keys and tickets."
-        }
+          "text": "Kerberos has a Key Distribution Center: picture a central ticket booth distributing tickets and session keys."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0212",
@@ -2649,8 +2823,9 @@ window.ACRONYM_DATA = {
         "detail": "A measurable value used to assess performance against an objective. Commonly used to report security-program or operational performance.",
         "hook": {
           "type": "meaning",
-          "text": "A metric that shows whether you're hitting your goals."
-        }
+          "text": "Key ___ Indicator: P is Performance (are we meeting goals?), while R in KRI is Risk (are we in danger?)."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0213",
@@ -2659,48 +2834,9 @@ window.ACRONYM_DATA = {
         "detail": "A metric that signals a change in risk exposure. Commonly used to monitor emerging or increasing security risk.",
         "hook": {
           "type": "meaning",
-          "text": "An early-warning metric that shows risk is rising."
-        }
-      },
-      {
-        "id": "ac-0214",
-        "q": "LAN",
-        "a": "Local Area Network",
-        "detail": "A network spanning a limited geographic area such as an office or building. Commonly used to connect enterprise users, servers, and network equipment locally.",
-        "hook": {
-          "type": "meaning",
-          "text": "The network inside one building or office."
-        }
-      },
-      {
-        "id": "ac-0215",
-        "q": "LEAP",
-        "a": "Lightweight Extensible Authentication Protocol",
-        "detail": "A Cisco wireless authentication method using a username and password. Encountered as a legacy Wi-Fi method; considered weak and generally avoided.",
-        "hook": {
-          "type": "meaning",
-          "text": "Cisco's old \"lightweight\" EAP. Lightweight here means weak, so avoid it."
-        }
-      },
-      {
-        "id": "ac-0216",
-        "q": "LLM",
-        "a": "Large Language Model",
-        "detail": "A machine-learning model trained on large amounts of text to predict and generate language. Commonly used in generative AI; relevant to prompt injection and data-exposure risks.",
-        "hook": {
-          "type": "meaning",
-          "text": "The AI model trained on a huge amount of text, like a chatbot's brain."
-        }
-      },
-      {
-        "id": "ac-0217",
-        "q": "LUN",
-        "a": "Logical Unit Number",
-        "detail": "An identifier for a logical storage device exposed by a storage system. Commonly used in SAN storage configuration and access control.",
-        "hook": {
-          "type": "meaning",
-          "text": "The number that identifies one chunk of storage on a SAN."
-        }
+          "text": "Key ___ Indicator: R is Risk, like a warning gauge turning red; P in KPI is Performance against a goal."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0218",
@@ -2709,38 +2845,9 @@ window.ACRONYM_DATA = {
         "detail": "Management and security controls focused on applications and their data on mobile devices. Commonly used to protect work apps without managing the entire personal device.",
         "hook": {
           "type": "meaning",
-          "text": "Manages only the work apps, not the whole device."
-        }
-      },
-      {
-        "id": "ac-0219",
-        "q": "MAN",
-        "a": "Metropolitan Area Network",
-        "detail": "A network spanning a city or large campus area. Commonly used to connect multiple LANs across a metropolitan region.",
-        "hook": {
-          "type": "meaning",
-          "text": "A network the size of a city: bigger than a LAN, smaller than a WAN."
-        }
-      },
-      {
-        "id": "ac-0220",
-        "q": "MDF",
-        "a": "Main Distribution Frame",
-        "detail": "The primary telecommunications room where external and internal network circuits converge. Commonly used in building network infrastructure.",
-        "hook": {
-          "type": "meaning",
-          "text": "The building's central wiring hub. The floor closets connect back to it."
-        }
-      },
-      {
-        "id": "ac-0221",
-        "q": "MFP",
-        "a": "Multifunction Printer",
-        "detail": "A device that combines printing, scanning, copying, and often faxing. Commonly used in offices; may store sensitive documents and require hardening.",
-        "hook": {
-          "type": "meaning",
-          "text": "Prints, scans, copies and faxes. Lots of functions means a lot of attack surface."
-        }
+          "text": "MDM manages the Device; MAM manages the Application. Both start with Mobile and end with Management."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0222",
@@ -2750,27 +2857,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Someone sitting between two people passing notes, reading and changing them."
-        }
-      },
-      {
-        "id": "ac-0223",
-        "q": "MNO",
-        "a": "Mobile Network Operator",
-        "detail": "A company that operates a cellular network. Commonly used in mobile-service and SIM-related security discussions.",
-        "hook": {
-          "type": "meaning",
-          "text": "The cell carrier: Verizon, AT&T, T-Mobile."
-        }
-      },
-      {
-        "id": "ac-0224",
-        "q": "MPLS",
-        "a": "Multiprotocol Label Switching",
-        "detail": "A routing technique that forwards traffic using labels rather than only IP lookups. Commonly used by providers to deliver private WAN services.",
-        "hook": {
-          "type": "meaning",
-          "text": "Carrier WAN that forwards traffic by labels instead of IP lookups, for any protocol."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0225",
@@ -2780,7 +2868,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Microsoft's version of a challenge-and-handshake login. Version 2 is crackable."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0226",
@@ -2789,8 +2878,9 @@ window.ACRONYM_DATA = {
         "detail": "The average expected time until failure for a non-repairable component. Commonly used for reliability planning and component lifecycle analysis.",
         "hook": {
           "type": "meaning",
-          "text": "The average time until it fails, for things you replace, not repair."
-        }
+          "text": "MT = Mean Time. TF = To Failure: a clock on a disposable component runs until it dies. Unlike MTBF, no repair cycle."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0227",
@@ -2800,7 +2890,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "A file-server box attached to the network that serves whole files. A SAN serves blocks instead."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0228",
@@ -2810,7 +2901,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Tap to pay: it only works a few centimeters away."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0229",
@@ -2819,8 +2911,9 @@ window.ACRONYM_DATA = {
         "detail": "An IDS that monitors network traffic for suspicious activity. Commonly used at network choke points or taps.",
         "hook": {
           "type": "meaning",
-          "text": "Watches the whole network's traffic and alerts, but doesn't block."
-        }
+          "text": "N + IDS: Network + Intrusion Detection System. D = Detect only; P in NIPS means Prevent."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0230",
@@ -2829,8 +2922,9 @@ window.ACRONYM_DATA = {
         "detail": "An IPS that monitors and can block malicious traffic on a network. Commonly used inline at network boundaries or critical segments.",
         "hook": {
           "type": "meaning",
-          "text": "Sits inline on the network and blocks attacks."
-        }
+          "text": "N + IPS: Network + Intrusion Prevention System. P = Prevent; D in NIDS means Detect only."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0231",
@@ -2839,8 +2933,9 @@ window.ACRONYM_DATA = {
         "detail": "A protocol used to synchronize device clocks over a network. Commonly used to keep logs, certificates, authentication, and incident timelines accurate.",
         "hook": {
           "type": "meaning",
-          "text": "Keeps clocks in sync, which is critical for logs and Kerberos."
-        }
+          "text": "Network Time Protocol: picture every network device setting its clock from one time server."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0232",
@@ -2850,27 +2945,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "\"Log in with Google\": an authentication layer on top of OAuth."
-        }
-      },
-      {
-        "id": "ac-0233",
-        "q": "OS",
-        "a": "Operating System",
-        "detail": "The core software that manages hardware and provides services for applications. Commonly used on endpoints, servers, mobile devices, and embedded systems.",
-        "hook": {
-          "type": "meaning",
-          "text": "Windows, Linux, macOS: the software that runs the machine."
-        }
-      },
-      {
-        "id": "ac-0234",
-        "q": "OSPF",
-        "a": "Open Shortest Path First",
-        "detail": "A link-state interior routing protocol. Commonly used for dynamic routing inside enterprise networks.",
-        "hook": {
-          "type": "meaning",
-          "text": "A routing protocol that picks the shortest path first."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0235",
@@ -2880,47 +2956,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The technology running the physical world: factories, utilities. It's the opposite side from IT."
-        }
-      },
-      {
-        "id": "ac-0236",
-        "q": "OTA",
-        "a": "Over-the-Air",
-        "detail": "Wireless delivery of updates or configuration to a device. Commonly used for mobile, IoT, vehicle, and firmware updates.",
-        "hook": {
-          "type": "meaning",
-          "text": "Updates beamed wirelessly to phones and cars."
-        }
-      },
-      {
-        "id": "ac-0237",
-        "q": "OTG",
-        "a": "On-The-Go",
-        "detail": "A USB capability that lets a mobile device act as a host for USB peripherals. Commonly used when connecting phones or tablets to USB devices.",
-        "hook": {
-          "type": "meaning",
-          "text": "Lets your phone act as the USB host while you're on the go, so you can plug a flash drive into it."
-        }
-      },
-      {
-        "id": "ac-0238",
-        "q": "P12",
-        "a": "PKCS #12",
-        "detail": "A file format that can store a private key, certificate, and certificate chain, usually password-protected. Commonly used to import or export personal certificates.",
-        "hook": {
-          "type": "meaning",
-          "text": "A .p12/.pfx bundle: a certificate AND its private key, locked with a password."
-        }
-      },
-      {
-        "id": "ac-0239",
-        "q": "P2P",
-        "a": "Peer-to-Peer",
-        "detail": "A model in which devices communicate directly and may act as both clients and servers. Commonly used in file-sharing; can create security and policy concerns.",
-        "hook": {
-          "type": "meaning",
-          "text": "Computers sharing directly with each other, with no central server."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0240",
@@ -2930,37 +2967,30 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Pizza analogy: they provide the platform. You just bring your code (the toppings)."
-        }
-      },
-      {
-        "id": "ac-0241",
-        "q": "PAC",
-        "a": "Proxy Auto-Configuration",
-        "detail": "A file that tells clients which proxy server to use for a requested URL. Commonly used to automate web-proxy routing in enterprise networks.",
-        "hook": {
-          "type": "meaning",
-          "text": "A small script file that tells the browser which proxy to use."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0242",
         "q": "PAM",
-        "a": "Privileged Access Management",
-        "detail": "Controls and processes for securing elevated accounts, credentials, and sessions. Commonly used to limit, monitor, and audit administrator access.",
+        "a": "Privileged Access Management / Pluggable Authentication Modules",
+        "detail": "Controls and processes for securing elevated accounts, credentials, and sessions. Commonly used to limit, monitor, and audit administrator access. In Linux/Unix, PAM can also refer to a modular framework that provides authentication services to applications.",
         "hook": {
           "type": "meaning",
-          "text": "Vaults and controls the admin (privileged) accounts, so you check out credentials only when needed."
-        }
+          "text": "Privileged = admin access; Pluggable = Linux authentication modules."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0243",
         "q": "PAP",
         "a": "Password Authentication Protocol",
-        "detail": "A legacy authentication protocol that sends passwords with weak protection. Encountered in older PPP connections; generally avoided.",
+        "detail": "A legacy PPP authentication protocol that sends a username and password without encryption at the PAP layer. It is vulnerable to interception unless protected by another mechanism and is generally avoided.",
         "hook": {
           "type": "phrase",
           "text": "\"Password As Plaintext\": it sends the password in the clear."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0244",
@@ -2969,8 +2999,9 @@ window.ACRONYM_DATA = {
         "detail": "A form of NAT that maps many private hosts to one public IP using different ports. Commonly used in home and enterprise internet gateways.",
         "hook": {
           "type": "meaning",
-          "text": "NAT that uses port numbers so many hosts can share one public IP."
-        }
+          "text": "NAT translates Network addresses; PAT translates Ports as well. Picture one public address with many numbered apartment doors."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0245",
@@ -2979,8 +3010,9 @@ window.ACRONYM_DATA = {
         "detail": "A key-derivation function that applies repeated hashing to make password guessing more expensive. Commonly used to store password-derived keys more safely.",
         "hook": {
           "type": "meaning",
-          "text": "Hashes a password thousands of times (key stretching) to make brute force slow."
-        }
+          "text": "Split PB-KDF-2: Password-Based + Key Derivation Function + version 2. Imagine a password being worked repeatedly into a key."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0246",
@@ -2990,17 +3022,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "A capture file of network packets, as in Wireshark."
-        }
-      },
-      {
-        "id": "ac-0247",
-        "q": "PE",
-        "a": "Portable Executable",
-        "detail": "The standard executable file format used by Windows. Commonly used in malware analysis and Windows application security.",
-        "hook": {
-          "type": "meaning",
-          "text": "The Windows .exe/.dll file format, runnable on any Windows machine."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0248",
@@ -3010,7 +3033,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "EAP wrapped inside a protective TLS tunnel."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0249",
@@ -3019,8 +3043,9 @@ window.ACRONYM_DATA = {
         "detail": "A Base64-encoded container format commonly used for certificates, keys, and CSRs. Commonly used for TLS certificates and keys on servers.",
         "hook": {
           "type": "meaning",
-          "text": "Originally for mail. Now it's the Base64 text format that starts with -----BEGIN CERTIFICATE-----."
-        }
+          "text": "Privacy-Enhanced Mail: picture a private envelope labeled PEM. Today the name lives on in text-armored certificates and keys."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0250",
@@ -3030,7 +3055,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "A demo that proves an exploit or idea actually works."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0251",
@@ -3039,28 +3065,9 @@ window.ACRONYM_DATA = {
         "detail": "An email protocol that downloads messages from a server to a client. Commonly used by legacy email clients; often less suitable for multi-device synchronization.",
         "hook": {
           "type": "meaning",
-          "text": "The post office: pick up your mail and take it home, downloading it off the server (port 110)."
-        }
-      },
-      {
-        "id": "ac-0252",
-        "q": "POTS",
-        "a": "Plain Old Telephone Service",
-        "detail": "Traditional analog telephone service. Commonly used in legacy telephony, fax, alarm, and modem contexts.",
-        "hook": {
-          "type": "meaning",
-          "text": "The plain old analog landline."
-        }
-      },
-      {
-        "id": "ac-0253",
-        "q": "PPP",
-        "a": "Point-to-Point Protocol",
-        "detail": "A data-link protocol for direct network connections. Commonly used in legacy dial-up and some WAN connections.",
-        "hook": {
-          "type": "meaning",
-          "text": "A direct link between two points, as on old dial-up."
-        }
+          "text": "POP into the Post Office, follow the Protocol, and pick up 3 envelopes. POP3 retrieves mail, unlike SMTP which sends it."
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0254",
@@ -3070,7 +3077,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The camera that swivels side to side, tilts up and down, and zooms in."
-        }
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0255",
@@ -3079,8 +3087,9 @@ window.ACRONYM_DATA = {
         "detail": "A responsibility-assignment matrix that clarifies who performs, owns, advises on, and receives information about a task. Commonly used to define roles in projects, security programs, and incident response.",
         "hook": {
           "type": "meaning",
-          "text": "Who does it, who owns it, who gets asked, who gets told."
-        }
+          "text": "R does the work (Responsible); A owns the result (Accountable); C gives advice (Consulted); I gets the update (Informed). Think Do, Own, Ask, Tell."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0256",
@@ -3090,7 +3099,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "A raid party of disks working together for redundancy or speed."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0257",
@@ -3100,7 +3110,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "A rat sneaking in disguised as a gift, letting the attacker control your machine from far away."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0258",
@@ -3109,18 +3120,9 @@ window.ACRONYM_DATA = {
         "detail": "A vulnerability or attack that lets an attacker run code on a remote system. Commonly used to describe severe application and service vulnerabilities.",
         "hook": {
           "type": "meaning",
-          "text": "The attacker runs their code on your machine from afar. It's the worst kind of vulnerability."
-        }
-      },
-      {
-        "id": "ac-0259",
-        "q": "RFC",
-        "a": "Request for Comments",
-        "detail": "A publication series that documents Internet standards and technical specifications. Commonly used as a reference for network and protocol behavior.",
-        "hook": {
-          "type": "meaning",
-          "text": "The numbered documents that define internet standards. RFC 791 is IP."
-        }
+          "text": "Remote + Code + Execution: imagine someone far away pressing RUN on code that executes on your machine."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0260",
@@ -3129,28 +3131,9 @@ window.ACRONYM_DATA = {
         "detail": "A wireless technology that uses tags and readers to identify or track objects. Commonly used for badges, inventory, access control, and asset tracking.",
         "hook": {
           "type": "meaning",
-          "text": "Badges and tags read by radio, without touching anything."
-        }
-      },
-      {
-        "id": "ac-0261",
-        "q": "RIA",
-        "a": "Rich Internet Application",
-        "detail": "A web application with interactive features similar to desktop software. Commonly used in web-app architecture discussions.",
-        "hook": {
-          "type": "meaning",
-          "text": "A web app that feels like a full desktop app."
-        }
-      },
-      {
-        "id": "ac-0262",
-        "q": "RIP",
-        "a": "Routing Information Protocol",
-        "detail": "A distance-vector routing protocol. Commonly used in small or legacy networks; limited by hop-count constraints.",
-        "hook": {
-          "type": "phrase",
-          "text": "Rest In Peace: an old, simple routing protocol that gives up at 15 hops."
-        }
+          "text": "RF + ID: Radio Frequency + Identification. Picture a reader identifying your badge by radio without touching it."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0263",
@@ -3160,7 +3143,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "What you get back for what you spent."
-        }
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0264",
@@ -3169,28 +3153,9 @@ window.ACRONYM_DATA = {
         "detail": "A public-key cryptographic algorithm used for encryption, key exchange, and digital signatures. Commonly used in PKI and older TLS implementations.",
         "hook": {
           "type": "meaning",
-          "text": "Named after its three inventors. It's asymmetric and based on factoring huge primes."
-        }
-      },
-      {
-        "id": "ac-0265",
-        "q": "RSS",
-        "a": "Really Simple Syndication",
-        "detail": "A web-feed format for distributing frequently updated content. Commonly used for news or threat-intelligence feeds.",
-        "hook": {
-          "type": "meaning",
-          "text": "Simple feeds of updates that a reader subscribes to, like a threat intel feed."
-        }
-      },
-      {
-        "id": "ac-0266",
-        "q": "RTBH",
-        "a": "Remotely Triggered Black Hole",
-        "detail": "A network technique that discards traffic destined for a targeted address. Commonly used as a last-resort DDoS mitigation.",
-        "hook": {
-          "type": "image",
-          "text": "Trigger it from anywhere, and attack traffic falls into a black hole and is dropped. It's a DDoS defense."
-        }
+          "text": "Three names, three letters: Rivest, Shamir, Adleman. Imagine R, S and A each holding a corner of a giant public-key padlock."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0267",
@@ -3200,7 +3165,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Email attachments (MIME) made secure: sign and encrypt mail with certificates."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0268",
@@ -3210,27 +3176,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Pizza analogy: it's delivered ready to eat. You just use the app, like Gmail or Microsoft 365."
-        }
-      },
-      {
-        "id": "ac-0269",
-        "q": "SCEP",
-        "a": "Simple Certificate Enrollment Protocol",
-        "detail": "A protocol for automated certificate enrollment. Commonly used to provision certificates to network devices and endpoints.",
-        "hook": {
-          "type": "meaning",
-          "text": "A simple way for devices to enroll for certificates automatically."
-        }
-      },
-      {
-        "id": "ac-0270",
-        "q": "SDK",
-        "a": "Software Development Kit",
-        "detail": "A collection of tools, libraries, and documentation for building software for a platform. Commonly used by developers; dependencies require supply-chain review.",
-        "hook": {
-          "type": "meaning",
-          "text": "A developer's toolkit of libraries and tools for building apps on a platform."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0271",
@@ -3240,17 +3187,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The perimeter is drawn in software, per user. Everything stays invisible until you authenticate."
-        }
-      },
-      {
-        "id": "ac-0272",
-        "q": "SEH",
-        "a": "Structured Exception Handling",
-        "detail": "A Windows mechanism for handling exceptions in programs. Commonly used in Windows development; protections can reduce exploitability.",
-        "hook": {
-          "type": "meaning",
-          "text": "Windows' structured way of handling errors. Exploits overwrite its records to hijack execution."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0273",
@@ -3260,17 +3198,19 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "File transfer running inside SSH, on port 22. Don't mix it up with FTP+TLS."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0274",
         "q": "SHA",
         "a": "Secure Hash Algorithm",
-        "detail": "A family of cryptographic hash functions. Commonly used for integrity checks, digital signatures, password protection, and HMAC.",
+        "detail": "A family of cryptographic hash functions, such as SHA-256 and SHA-3, used for integrity checks, digital signatures and HMAC. Plain fast SHA hashes are not suitable for password storage; use a dedicated password-hashing or key-derivation function.",
         "hook": {
           "type": "meaning",
-          "text": "The family of secure hashes (like -256) to use instead of MD5."
-        }
+          "text": "Secure Hash Algorithm: picture an algorithm shredding a message into a fixed-size fingerprint, not encrypting it for later recovery."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0275",
@@ -3279,8 +3219,9 @@ window.ACRONYM_DATA = {
         "detail": "A card or embedded module that identifies a subscriber on a cellular network. Commonly used in mobile devices; SIM swapping is a relevant account-takeover risk.",
         "hook": {
           "type": "meaning",
-          "text": "The tiny card that identifies you to the carrier. SIM swapping steals it."
-        }
+          "text": "Subscriber Identity Module: your SIM is a tiny module carrying your subscriber identity for the cellular network."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0276",
@@ -3290,7 +3231,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Short text messages. They're a weak MFA factor."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0277",
@@ -3300,27 +3242,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "phrase",
           "text": "\"Send Mail To People\": moves mail between servers (port 25, or 587 to submit)."
-        }
-      },
-      {
-        "id": "ac-0278",
-        "q": "SOAP",
-        "a": "Simple Object Access Protocol",
-        "detail": "A messaging protocol for exchanging structured information in web services. Commonly used in enterprise web-service integrations.",
-        "hook": {
-          "type": "meaning",
-          "text": "XML-based web service messages, an older cousin of REST."
-        }
-      },
-      {
-        "id": "ac-0279",
-        "q": "SoC",
-        "a": "System on a Chip",
-        "detail": "An integrated circuit that combines multiple computing components on one chip. Commonly used in mobile, embedded, and IoT devices.",
-        "hook": {
-          "type": "meaning",
-          "text": "The whole computer on one chip. The little lowercase o is the tiny chip."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0280",
@@ -3329,18 +3252,9 @@ window.ACRONYM_DATA = {
         "detail": "A team or facility that monitors, detects, investigates, and responds to security events. Commonly used for continuous security monitoring and incident response.",
         "hook": {
           "type": "meaning",
-          "text": "The room of analysts watching screens 24/7. All caps, because it's the big operation."
-        }
-      },
-      {
-        "id": "ac-0281",
-        "q": "SOHO",
-        "a": "Small Office/Home Office",
-        "detail": "A small-scale network or work environment. Commonly used in discussions of consumer-grade routers and limited IT resources.",
-        "hook": {
-          "type": "meaning",
-          "text": "The small business or home office with its all-in-one router."
-        }
+          "text": "SOC = Security Operations Center (people watching security); SoC = System on a Chip (hardware). Picture a control room versus a tiny chip."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0282",
@@ -3350,7 +3264,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "If this one thing breaks, everything breaks."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0283",
@@ -3359,8 +3274,9 @@ window.ACRONYM_DATA = {
         "detail": "A protocol that protects real-time voice and video media streams. Commonly used to secure VoIP and video conferencing media.",
         "hook": {
           "type": "meaning",
-          "text": "Real-time streams (voice and video) made secure: encrypted VoIP."
-        }
+          "text": "S + RTP: Secure + Real-time Transport Protocol. Picture a padlock on a live voice or video stream."
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0284",
@@ -3370,7 +3286,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "sound",
           "text": "\"Shhh\": a quiet, encrypted remote terminal on port 22."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0285",
@@ -3379,8 +3296,9 @@ window.ACRONYM_DATA = {
         "detail": "The human-readable name of a Wi-Fi network. Commonly used by wireless clients to find and join a network.",
         "hook": {
           "type": "meaning",
-          "text": "The Wi-Fi network's name, the one you pick from the list."
-        }
+          "text": "SSID = Service Set IDentifier. Picture a name tag on a Wi-Fi network; BSSID adds B for the Basic service set (AP radio identity)."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0286",
@@ -3389,8 +3307,9 @@ window.ACRONYM_DATA = {
         "detail": "A standardized language and format for representing cyber threat intelligence. Commonly used to share indicators, tactics, techniques, and threat relationships.",
         "hook": {
           "type": "image",
-          "text": "The sticks (the data) that the TAXII taxi carries: the format threat intel is written in."
-        }
+          "text": "STIX: Structured Threat Information eXpression (X from expression). Imagine threat information organized into sticks that a TAXII taxi carries."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0287",
@@ -3399,8 +3318,9 @@ window.ACRONYM_DATA = {
         "detail": "A centralized AAA protocol commonly used for network-device administration. Commonly used to control administrative access to routers, switches, and firewalls.",
         "hook": {
           "type": "meaning",
-          "text": "Cisco's AAA protocol: TCP, encrypts the whole packet, and keeps the three A's separate. Used for device admin."
-        }
+          "text": "Split TAC-ACS+: Terminal Access Controller + Access-Control System + Plus. Picture an administrator's terminal passing through the central access controller."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0288",
@@ -3409,8 +3329,9 @@ window.ACRONYM_DATA = {
         "detail": "An application protocol for exchanging cyber threat intelligence. Commonly used to transport STIX threat-intelligence data.",
         "hook": {
           "type": "image",
-          "text": "The taxi that carries STIX sticks between organizations: how threat intel is transported."
-        }
+          "text": "TAXII taxi: Trusted Automated eXchange of Intelligence Information. It transports STIX threat data between organizations."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0289",
@@ -3419,8 +3340,9 @@ window.ACRONYM_DATA = {
         "detail": "A connection-oriented transport protocol that provides reliable, ordered delivery. Commonly used by web, email, file-transfer, and many application services.",
         "hook": {
           "type": "meaning",
-          "text": "Reliable and connection-based: the three-way handshake (SYN, SYN-ACK, ACK)."
-        }
+          "text": "Transmission Control Protocol: picture a traffic controller checking that transmitted packets arrive in order and resending missing ones."
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0290",
@@ -3430,7 +3352,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "image",
           "text": "Kerberos' all-day wristband: show it to get individual ride tickets."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0291",
@@ -3439,8 +3362,9 @@ window.ACRONYM_DATA = {
         "detail": "A legacy Wi-Fi security protocol created as an interim improvement over WEP. Encountered in older wireless networks; generally avoided in favor of WPA2/WPA3.",
         "hook": {
           "type": "meaning",
-          "text": "WPA's stopgap fix for WEP: temporary keys that keep changing. It's now deprecated."
-        }
+          "text": "Temporal = time-related; Key Integrity Protocol. Picture Wi-Fi keys changing with time. TKIP was the temporary WEP fix."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0292",
@@ -3450,7 +3374,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "A new six-digit code every 30 seconds, in your authenticator app. Driven by the clock."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0293",
@@ -3459,8 +3384,9 @@ window.ACRONYM_DATA = {
         "detail": "The behavior patterns an adversary uses to achieve objectives. Commonly used in threat intelligence, MITRE ATT&CK mapping, and detection engineering.",
         "hook": {
           "type": "meaning",
-          "text": "Why, how, and exactly how: what MITRE ATT&CK catalogs."
-        }
+          "text": "Tactics = the goal (why); Techniques = the method (how); Procedures = the specific steps (exactly how). T-T-P."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0294",
@@ -3470,7 +3396,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "Real users test it and accept it before it goes live."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0295",
@@ -3479,8 +3406,9 @@ window.ACRONYM_DATA = {
         "detail": "A connectionless transport protocol with low overhead and no built-in delivery guarantees. Commonly used for DNS, streaming, VoIP, and real-time services.",
         "hook": {
           "type": "phrase",
-          "text": "\"Unreliable Datagram Protocol\": fire and forget, no handshake (DNS, VoIP, streaming)."
-        }
+          "text": "User Datagram Protocol: a User sends a Datagram like a postcard. P = Protocol; no delivery confirmation built in. U is User, NOT Unreliable."
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0296",
@@ -3489,8 +3417,9 @@ window.ACRONYM_DATA = {
         "detail": "Security analytics that identify anomalous behavior by users, devices, or other entities. Commonly used to detect insider threats and compromised accounts.",
         "hook": {
           "type": "meaning",
-          "text": "Learns what normal looks like for users and devices, then flags anything weird."
-        }
+          "text": "UE + BA: Users and Entities + Behavior Analytics. Picture a graph comparing a person's and a device's behavior to their usual patterns."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0297",
@@ -3499,8 +3428,9 @@ window.ACRONYM_DATA = {
         "detail": "Modern firmware that initializes hardware and starts the operating system. Commonly used with Secure Boot to protect the boot process.",
         "hook": {
           "type": "meaning",
-          "text": "The modern replacement for BIOS, which makes Secure Boot possible."
-        }
+          "text": "UE + FI: Unified Extensible + Firmware Interface. Picture one expandable interface between modern firmware and the operating system."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0298",
@@ -3510,17 +3440,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The universal plug, and a classic way to bring in malware."
-        }
-      },
-      {
-        "id": "ac-0299",
-        "q": "VDE",
-        "a": "Virtual Desktop Environment",
-        "detail": "A desktop environment delivered from centralized infrastructure rather than a local endpoint. Commonly used to centrally manage user desktops and data.",
-        "hook": {
-          "type": "meaning",
-          "text": "A desktop that runs somewhere else, virtually, and that you just view."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0300",
@@ -3529,8 +3450,9 @@ window.ACRONYM_DATA = {
         "detail": "A technology that hosts desktop operating systems on centralized servers and delivers them remotely. Commonly used for controlled remote desktops and centralized management.",
         "hook": {
           "type": "meaning",
-          "text": "The servers behind the scenes hosting everyone's virtual desktops."
-        }
+          "text": "VDI = Virtual Desktop Infrastructure: the servers and systems behind virtual desktops. VDE = the Environment users see."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0301",
@@ -3540,47 +3462,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "A whole computer running in software on a hypervisor."
-        }
-      },
-      {
-        "id": "ac-0302",
-        "q": "VMI",
-        "a": "Virtual Mobile Infrastructure",
-        "detail": "A model that runs a mobile operating environment in a data center and streams it to a device. Commonly used to keep sensitive mobile data off the endpoint.",
-        "hook": {
-          "type": "meaning",
-          "text": "Mobile apps run on a server. Your phone just views them."
-        }
-      },
-      {
-        "id": "ac-0303",
-        "q": "VoIP",
-        "a": "Voice over Internet Protocol",
-        "detail": "Voice communications carried over IP networks. Commonly used for IP phones and unified communications; may use SIP and SRTP.",
-        "hook": {
-          "type": "meaning",
-          "text": "Phone calls carried over the internet."
-        }
-      },
-      {
-        "id": "ac-0304",
-        "q": "VPS",
-        "a": "Virtual Private Server",
-        "detail": "A virtual server instance hosted on shared physical infrastructure. Commonly used for web hosting and cloud workloads.",
-        "hook": {
-          "type": "meaning",
-          "text": "Your own private slice of a shared physical server."
-        }
-      },
-      {
-        "id": "ac-0305",
-        "q": "WAN",
-        "a": "Wide Area Network",
-        "detail": "A network spanning large geographic areas and connecting LANs. Commonly used to connect sites, branches, and data centers.",
-        "hook": {
-          "type": "meaning",
-          "text": "A network spanning a wide area: cities, countries, the internet."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0306",
@@ -3589,8 +3472,9 @@ window.ACRONYM_DATA = {
         "detail": "A device that provides Wi-Fi connectivity to wireless clients. Commonly used in enterprise and home wireless networks.",
         "hook": {
           "type": "meaning",
-          "text": "The box wireless devices connect to (not the old phone protocol)."
-        }
+          "text": "W + AP = Wireless + Access Point. Picture the point where a wireless device gains network access."
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0307",
@@ -3599,8 +3483,9 @@ window.ACRONYM_DATA = {
         "detail": "An obsolete Wi-Fi security protocol with serious cryptographic weaknesses. Encountered as a legacy wireless technology; should not be used.",
         "hook": {
           "type": "phrase",
-          "text": "\"Weak Encryption, Pathetic\": broken long ago, never use it."
-        }
+          "text": "Wired Equivalent Privacy: imagine Wi-Fi trying (and failing) to provide the privacy of a wired network. WEP is broken."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0308",
@@ -3609,8 +3494,9 @@ window.ACRONYM_DATA = {
         "detail": "A system that monitors wireless activity for rogue access points or attacks. Commonly used to detect unauthorized or suspicious Wi-Fi devices.",
         "hook": {
           "type": "meaning",
-          "text": "Watches the airwaves for rogue APs and wireless attacks, then alerts."
-        }
+          "text": "W + IDS: Wireless Intrusion Detection System. D = Detect; picture an alarm listening to Wi-Fi."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0309",
@@ -3619,28 +3505,9 @@ window.ACRONYM_DATA = {
         "detail": "A system that detects and can respond to unauthorized wireless activity. Commonly used to contain rogue access points and wireless attacks.",
         "hook": {
           "type": "meaning",
-          "text": "Watches the airwaves and actually blocks rogue APs and wireless attacks."
-        }
-      },
-      {
-        "id": "ac-0310",
-        "q": "WLAN",
-        "a": "Wireless Local Area Network",
-        "detail": "A LAN that uses Wi-Fi radio communications. Commonly used to provide local wireless network access.",
-        "hook": {
-          "type": "meaning",
-          "text": "A local network without cables."
-        }
-      },
-      {
-        "id": "ac-0311",
-        "q": "WMI",
-        "a": "Windows Management Instrumentation",
-        "detail": "A Windows framework for management and automation. Commonly used by administrators and attackers for remote queries and execution.",
-        "hook": {
-          "type": "meaning",
-          "text": "Query and manage Windows remotely. Admins love it, and so do attackers living off the land."
-        }
+          "text": "W + IPS: Wireless Intrusion Prevention System. P = Prevent; picture a wireless alarm that can also act to contain a threat."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0312",
@@ -3650,7 +3517,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The first fix after WEP, using TKIP."
-        }
+        },
+        "priority": "Medium"
       },
       {
         "id": "ac-0313",
@@ -3660,7 +3528,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The long-time standard: AES-CCMP. Its PSK handshake can be brute-forced offline."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0314",
@@ -3669,8 +3538,9 @@ window.ACRONYM_DATA = {
         "detail": "A setup feature intended to simplify adding devices to Wi-Fi networks. Commonly found on consumer routers; PIN-based WPS has known security weaknesses.",
         "hook": {
           "type": "phrase",
-          "text": "\"Wi-Fi Probably Snoopable\": the push-button or PIN setup whose PIN can be brute-forced. Turn it off."
-        }
+          "text": "Wi-Fi Protected Setup: picture the router's setup button. S = Setup (not security); PIN-based WPS is vulnerable."
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0315",
@@ -3680,17 +3550,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "The standard format for digital certificates, from the ITU."
-        }
-      },
-      {
-        "id": "ac-0316",
-        "q": "XaaS",
-        "a": "Anything as a Service",
-        "detail": "A broad term for services delivered through a cloud service model. Commonly used to describe the general cloud-service ecosystem.",
-        "hook": {
-          "type": "meaning",
-          "text": "X is a wildcard: any kind of service you can rent from the cloud."
-        }
+        },
+        "priority": "High"
       },
       {
         "id": "ac-0317",
@@ -3700,7 +3561,8 @@ window.ACRONYM_DATA = {
         "hook": {
           "type": "meaning",
           "text": "1 if the bits are different, 0 if they're the same. It's at the heart of many ciphers."
-        }
+        },
+        "priority": "Low"
       },
       {
         "id": "ac-0318",
@@ -3709,8 +3571,9 @@ window.ACRONYM_DATA = {
         "detail": "An access approach that grants application access based on verified identity, device, and context rather than broad network trust. Commonly used as a replacement or complement to traditional remote-access VPNs.",
         "hook": {
           "type": "meaning",
-          "text": "Never trust, always verify: access to one app at a time instead of the whole network."
-        }
+          "text": "ZT + NA = Zero Trust + Network Access. Picture a locked application door that verifies you every time access is granted."
+        },
+        "priority": "High"
       }
     ]
   }

@@ -554,6 +554,13 @@
   const MASTERY_STREAK = 3;
   const REINSERT = { missed: 3, struggled: 7 };
   const UPCOMING_SHOWN = 6;
+  // Memory-hook techniques, as tagged on each acronym's "hook" in Acronyms.json
+  const HOOK_TYPES = {
+    sound: "Sound association",
+    phrase: "Funny phrase",
+    image: "Mental image",
+    meaning: "Meaning association",
+  };
   const PROGRESS_KEY = "secplus.progress.v1";
 
   const STUDY_MODES = [
@@ -585,7 +592,7 @@
       for (const [name, v] of Object.entries(d.data)) {
         for (const c of v.cards) {
           const id = c.id;
-          const item = { id, section: name, domain: v.domain, page: c.page || v.page, q: c.q, a: c.a, detail: c.detail };
+          const item = { id, section: name, domain: v.domain, page: c.page || v.page, q: c.q, a: c.a, detail: c.detail, hook: c.hook };
           d.items.push(item);
           d.byId.set(id, item);
         }
@@ -703,6 +710,7 @@
       masteredIds: [],
       attempts: 0,
       revealed: false,
+      hinted: false, // hint shown for the current card
       undo: null,
     };
     state.screen = "flash";
@@ -988,6 +996,13 @@
     renderFlash();
   }
 
+  function showHint() {
+    const s = state.flash;
+    if (state.screen !== "flash" || s.revealed || s.hinted || !itemById(s.queue[0]).hook) return;
+    s.hinted = true;
+    renderFlash();
+  }
+
   function gradeFlash(result) {
     const s = state.flash;
     if (state.screen !== "flash" || !s.revealed || s.queue.length === 0) return;
@@ -1037,6 +1052,7 @@
 
     saveProgress();
     s.revealed = false;
+    s.hinted = false;
     if (s.queue.length === 0) renderFlashResults();
     else renderFlash();
   }
@@ -1081,10 +1097,20 @@
         : `${escapeHtml(objectiveLabel(item.section))} &rsaquo; ${escapeHtml(sectionTitle(item.section))}`;
     const where = [location, pageLabel(item.page)].filter(Boolean).join(" &middot; ");
 
+    // Memory hook: offered as a hint before reveal, and always shown with the answer
+    const hook = isAcronym && item.hook ? item.hook : null;
+    const hookHtml = hook
+      ? `<div class="memory-hook">
+           <div class="memory-hook-type">${escapeHtml(HOOK_TYPES[hook.type] || "Memory hook")}</div>
+           <div>${escapeHtml(hook.text)}</div>
+         </div>`
+      : "";
+
     // Acronym cards hide the section until reveal so it doesn't give the answer away
     const answerBody = isAcronym
       ? `<div class="acronym-stands">${escapeHtml(item.a)}</div>
          <div class="acronym-detail">${escapeHtml(item.detail || "")}</div>
+         ${hookHtml}
          <div class="page-ref">Found in: ${where}</div>`
       : `${escapeHtml(item.a)}${item.page ? `<div class="page-ref">${pageLabel(item.page)}</div>` : ""}`;
 
@@ -1095,7 +1121,9 @@
            <button class="grade warn" id="btn-struggled">Struggled</button>
            <button class="grade good" id="btn-got">Got it</button>
          </div>`
-      : `<div class="flash-actions">
+      : `${s.hinted ? hookHtml : ""}
+         <div class="flash-actions">
+           ${hook && !s.hinted ? `<button id="btn-hint" title="Shortcut: H">Show hint</button>` : ""}
            <button class="primary" id="btn-reveal">${deck().revealLabel}</button>
          </div>`;
 
@@ -1145,6 +1173,8 @@
       document.getElementById("btn-missed").addEventListener("click", () => gradeFlash("missed"));
     } else {
       document.getElementById("btn-reveal").addEventListener("click", revealFlash);
+      const hintBtn = document.getElementById("btn-hint");
+      if (hintBtn) hintBtn.addEventListener("click", showHint);
     }
 
     document.getElementById("btn-flash-undo").addEventListener("click", undoFlash);
@@ -1242,7 +1272,7 @@
   }
 
   // Keyboard shortcuts on the flashcard screen:
-  // Space/Enter = reveal, 1 = got it, 2 = missed it, 3 = struggled, U = undo
+  // Space/Enter = reveal, H = hint (acronyms), 1 = got it, 2 = missed it, 3 = struggled, U = undo
   document.addEventListener("keydown", (e) => {
     if (state.screen !== "flash" || e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = e.target && e.target.tagName;
@@ -1250,6 +1280,8 @@
     if (!state.flash.revealed && (e.key === " " || e.key === "Enter")) {
       e.preventDefault();
       revealFlash();
+    } else if (!state.flash.revealed && (e.key === "h" || e.key === "H")) {
+      showHint();
     } else if (state.flash.revealed && e.key === "1") {
       gradeFlash("got");
     } else if (state.flash.revealed && e.key === "2") {

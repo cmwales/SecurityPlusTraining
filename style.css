@@ -618,6 +618,7 @@ h2.mt { margin-top: 24px; }
 .section-picker { margin: 8px 0 8px 20px; }
 
 .segmented { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.segmented.priorities { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
 
 .seg {
   display: flex;
@@ -641,26 +642,21 @@ button.danger:hover { border-color: var(--bad); }
 .results-grid.three { grid-template-columns: repeat(3, 1fr); }
 .progress-fill.good { background: var(--good); }
 
-.streak {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.priority-row { margin: -8px 0 20px; }
+.acronym-question + .priority-row { text-align: center; }
+
+.priority-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
   color: var(--muted);
   font-size: 0.85rem;
-  margin: -8px 0 20px;
+  font-weight: 600;
 }
 
-.acronym-question + .streak { justify-content: center; }
-.streak span:last-child { margin-left: 4px; }
-
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-}
-
-.dot.on { background: var(--good); border-color: var(--good); }
+.priority-badge.high { border-color: var(--bad); color: var(--bad); }
+.priority-badge.medium { border-color: var(--warn); color: var(--warn); }
 
 button.grade.warn {
   border-color: var(--warn);

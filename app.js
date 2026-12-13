@@ -12,6 +12,7 @@
     cards: {
       data: CARDS,
       storageKey: "secplus.flashSections",
+      priorityKey: "secplus.flashPriorities",
       title: "Flashcards",
       unit: "cards",
       noun: "card",
@@ -21,6 +22,7 @@
     acronyms: {
       data: ACRONYMS,
       storageKey: "secplus.acronymSections",
+      priorityKey: "secplus.acronymPriorities",
       title: "Acronyms",
       unit: "acronyms",
       noun: "acronym",
@@ -30,7 +32,8 @@
   };
   for (const d of Object.values(DECKS)) {
     d.selected = new Set(loadFlashSelection(d));
-    d.mode = "sections"; // what to study: sections | all | weakest | unmastered | mastered
+    d.priorities = new Set(loadPriorities(d)); // empty = every priority
+    d.mode = "sections"; // what to study: sections | all | weakest | mastered
   }
 
   const state = {
@@ -41,7 +44,7 @@
     deck: "cards", // which flashcard deck is active: "cards" or "acronyms"
     flashShuffle: true,
     flashBatch: 20, // cards per session (0 = all)
-    flash: null, // review session: { cards, queue, streak, perCard, masteredIds, attempts, revealed, undo }
+    flash: null, // review session: { cards, queue, perCard, masteredIds, attempts, revealed, undo }
   };
 
   function deck() {
@@ -532,6 +535,23 @@
     }
   }
 
+  function loadPriorities(d) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(d.priorityKey) || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function savePriorities() {
+    try {
+      localStorage.setItem(deck().priorityKey, JSON.stringify([...deck().priorities]));
+    } catch (e) {
+      // storage unavailable - selection just won't be remembered
+    }
+  }
+
   function flashSectionsGroupedByDomain() {
     const groups = new Map(); // domain -> [sectionName,...]
     for (const [name, v] of Object.entries(deck().data)) {
@@ -546,12 +566,11 @@
   // Cards come back until you know them. After revealing the answer:
   //   Missed it  -> back into the queue 3 cards later
   //   Struggled  -> back into the queue 7 cards later
-  //   Got it     -> to the back of the queue
-  //   Got it 3 times in a row this session -> mastered, leaves the session
-  // A session ends once every card has been mastered, not just seen.
+  //   Got it     -> mastered: leaves the session, and later sessions skip it
+  // A session ends once you've got every card. Mastered cards only come back in
+  // a Mastered session, where missing or struggling with one un-masters it.
   // Per-card stats are kept in localStorage (this browser only; export/import moves them).
 
-  const MASTERY_STREAK = 3;
   const REINSERT = { missed: 3, struggled: 7 };
   const UPCOMING_SHOWN = 6;
   // Memory-hook techniques, as tagged on each acronym's "hook" in Acronyms.json
@@ -565,11 +584,20 @@
 
   const STUDY_MODES = [
     { key: "sections", label: "By section", desc: "Pick sections from the notes below." },
-    { key: "all", label: "Everything", desc: "Randomized across every section." },
+    { key: "all", label: "Everything", desc: "Randomized across every section, skipping what you've mastered." },
     { key: "weakest", label: "Weakest", desc: "The ones you've missed or struggled with most." },
-    { key: "unmastered", label: "Unmastered", desc: "Everything you haven't mastered yet." },
     { key: "mastered", label: "Mastered", desc: "Check that you still remember them." },
   ];
+
+  // Values of a card's "priority" in the JSON, in display order. Anything else
+  // (or a card with no priority) is grouped under NO_PRIORITY.
+  const PRIORITIES = ["High", "Medium", "Low"];
+  const NO_PRIORITY = "Not set";
+
+  function priorityOf(card) {
+    const p = String(card.priority || "").trim().toLowerCase();
+    return PRIORITIES.find((x) => x.toLowerCase() === p) || NO_PRIORITY;
+  }
 
   const BATCH_SIZES = [
     { value: 10, label: "10", hint: "Quick" },
@@ -592,7 +620,7 @@
       for (const [name, v] of Object.entries(d.data)) {
         for (const c of v.cards) {
           const id = c.id;
-          const item = { id, section: name, domain: v.domain, page: c.page || v.page, q: c.q, a: c.a, detail: c.detail, hook: c.hook };
+          const item = { id, section: name, domain: v.domain, page: c.page || v.page, q: c.q, a: c.a, detail: c.detail, hook: c.hook, priority: priorityOf(c) };
           d.items.push(item);
           d.byId.set(id, item);
         }
@@ -662,23 +690,38 @@
     const s = getStat(it.id);
     return s.timesMissed + s.timesStruggled > 0;
   };
-  const isMastered = (it) => getStat(it.id).mastered;
+  // consecutiveCorrect covers progress saved when mastering took 3 in a row: a
+  // card whose last answer was "Got it" counts as mastered now.
+  const isMastered = (it) => {
+    const s = getStat(it.id);
+    return s.mastered || s.consecutiveCorrect > 0;
+  };
 
   // ----- building a session -----
 
-  function poolFor(mode) {
-    const items = deckItems();
+  // Priorities this deck actually uses; empty if none of its cards have one
+  function deckPriorities() {
+    const used = new Set(deckItems().map((it) => it.priority));
+    const list = [...PRIORITIES, NO_PRIORITY].filter((p) => used.has(p));
+    return list.some((p) => p !== NO_PRIORITY) ? list : [];
+  }
+
+  // Chosen priorities that exist in this deck; empty means every priority
+  function activePriorities() {
+    return deckPriorities().filter((p) => deck().priorities.has(p));
+  }
+
+  function poolFor(mode, priorities = activePriorities()) {
+    const items = deckItems().filter((it) => priorities.length === 0 || priorities.includes(it.priority));
+    if (mode === "mastered") return items.filter(isMastered);
+    const todo = items.filter((it) => !isMastered(it));
     switch (mode) {
       case "sections":
-        return items.filter((it) => deck().selected.has(it.section));
+        return todo.filter((it) => deck().selected.has(it.section));
       case "all":
-        return items.slice();
+        return todo;
       case "weakest":
-        return items.filter(isWeak);
-      case "unmastered":
-        return items.filter((it) => !isMastered(it));
-      case "mastered":
-        return items.filter(isMastered);
+        return todo.filter(isWeak);
       default:
         return [];
     }
@@ -705,7 +748,6 @@
     state.flash = {
       cards: items.slice(),
       queue: items.map((it) => it.id),
-      streak: {}, // id -> consecutive correct this session
       perCard: {}, // id -> { missed, struggled, got }
       masteredIds: [],
       attempts: 0,
@@ -789,17 +831,32 @@
         </button>`
     ).join("");
 
+    const chosen = activePriorities();
+    const prioritySeg = (value, label, active, n) => `
+        <button class="seg ${active ? "active" : ""}" data-priority="${value}" aria-pressed="${active}">
+          <span class="seg-label">${label}</span><span class="seg-hint">${n} ${deck().mode === "mastered" ? "mastered" : "left"}</span>
+        </button>`;
+    const priorityHtml = deckPriorities().length
+      ? `<h2>Priority</h2>
+        <div class="segmented priorities">
+          ${prioritySeg("", "All", chosen.length === 0, poolFor(deck().mode, []).length)}
+          ${deckPriorities().map((p) => prioritySeg(p, p, chosen.includes(p), poolFor(deck().mode, [p]).length)).join("")}
+        </div>`
+      : "";
+
     const poolSize = counts[deck().mode];
     const sessionSize = batchCount(poolSize);
+    const atPriority = chosen.length ? ` at ${chosen.join(" or ")} priority` : "";
     const emptyMsg =
       poolSize > 0
         ? ""
         : {
-            sections: "Select at least one section to begin.",
-            weakest: `Nothing here yet. ${deck().title} you miss or struggle with will show up here.`,
-            unmastered: `You've mastered every ${deck().noun}. Try a Mastered session to check you still know them.`,
-            mastered: `Nothing mastered yet. Get a ${deck().noun} right ${MASTERY_STREAK} times in a row to master it.`,
-            all: `No ${deck().unit} found.`,
+            sections: deck().selected.size
+              ? `Nothing left to review in these sections${atPriority}. Pick more sections, or use Mastered to check you still know them.`
+              : "Select at least one section to begin.",
+            weakest: `Nothing here${atPriority}. ${deck().title} you miss or struggle with show up here until you get them.`,
+            mastered: `Nothing mastered yet${atPriority}. ${deck().title} you mark "Got it" go here.`,
+            all: `You've mastered everything${atPriority}. Use Mastered to check you still know them.`,
           }[deck().mode];
 
     const mastered = items.filter(isMastered).length;
@@ -809,10 +866,11 @@
     app.innerHTML = `
       <button class="link" id="btn-home">&larr; Home</button>
       <h1>${deck().title}</h1>
-      <p class="subtitle">${deck().subtitle} ${deck().title} you miss come back sooner, and a session ends when you've got every one right ${MASTERY_STREAK} times in a row.</p>
+      <p class="subtitle">${deck().subtitle} ${deck().title} you miss come back until you get them. Once you mark one "Got it", it's mastered and left out of future reviews.</p>
 
       <div class="panel">
-        <h2>What to study</h2>
+        ${priorityHtml}
+        <h2${priorityHtml ? ' class="mt"' : ""}>What to study</h2>
         <div class="study-options">${modesHtml}</div>
 
         <h2 class="mt">How many at once</h2>
@@ -858,6 +916,16 @@
     app.querySelectorAll("[data-batch]").forEach((b) =>
       b.addEventListener("click", () => {
         state.flashBatch = Number(b.getAttribute("data-batch"));
+        renderFlashSetup();
+      })
+    );
+
+    app.querySelectorAll("[data-priority]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const p = b.getAttribute("data-priority");
+        if (!p) deck().priorities.clear();
+        else if (!deck().priorities.delete(p)) deck().priorities.add(p);
+        savePriorities();
         renderFlashSetup();
       })
     );
@@ -1013,7 +1081,6 @@
     // Snapshot for one-step undo
     s.undo = {
       queue: s.queue.slice(),
-      streak: { ...s.streak },
       perCard: JSON.parse(JSON.stringify(s.perCard)),
       masteredIds: s.masteredIds.slice(),
       attempts: s.attempts,
@@ -1029,13 +1096,8 @@
       pc.got++;
       stat.timesCorrect++;
       stat.consecutiveCorrect++;
-      s.streak[id] = (s.streak[id] || 0) + 1;
-      if (s.streak[id] >= MASTERY_STREAK) {
-        s.masteredIds.push(id);
-        stat.mastered = true;
-      } else {
-        s.queue.push(id);
-      }
+      stat.mastered = true;
+      s.masteredIds.push(id);
     } else {
       if (result === "missed") {
         pc.missed++;
@@ -1046,7 +1108,6 @@
       }
       stat.consecutiveCorrect = 0;
       stat.mastered = false;
-      s.streak[id] = 0;
       s.queue.splice(Math.min(REINSERT[result], s.queue.length), 0, id);
     }
 
@@ -1062,7 +1123,6 @@
     if (!s || !s.undo || (state.screen !== "flash" && state.screen !== "flash-results")) return;
     const u = s.undo;
     s.queue = u.queue;
-    s.streak = u.streak;
     s.perCard = u.perCard;
     s.masteredIds = u.masteredIds;
     s.attempts = u.attempts;
@@ -1075,19 +1135,12 @@
     renderFlash();
   }
 
-  function streakDots(n) {
-    let html = "";
-    for (let i = 0; i < MASTERY_STREAK; i++) html += `<span class="dot ${i < n ? "on" : ""}"></span>`;
-    return html;
-  }
-
   function renderFlash() {
     state.screen = "flash";
     const s = state.flash;
     const item = itemById(s.queue[0]);
     const total = s.cards.length;
     const masteredCount = s.masteredIds.length;
-    const streak = s.streak[item.id] || 0;
     const pct = Math.round((masteredCount / total) * 100);
 
     const isAcronym = state.deck === "acronyms";
@@ -1154,9 +1207,9 @@
       <div class="panel flash-card">
         <div class="question-domain">${isAcronym ? `${escapeHtml(item.domain)} &middot; What does this stand for?` : location}</div>
         <div class="flash-question${isAcronym ? " acronym-question" : ""}">${escapeHtml(item.q)}</div>
-        <div class="streak" title="Correct in a row this session">
-          ${streakDots(streak)}<span>${streak} of ${MASTERY_STREAK} in a row</span>
-        </div>
+        ${item.priority !== NO_PRIORITY
+          ? `<div class="priority-row"><span class="priority-badge ${item.priority.toLowerCase()}">${item.priority} priority</span></div>`
+          : ""}
         ${answerHtml}
       </div>
       ${upcomingHtml}
@@ -1179,7 +1232,7 @@
 
     document.getElementById("btn-flash-undo").addEventListener("click", undoFlash);
     document.getElementById("btn-flash-restart").addEventListener("click", () => {
-      if (s.attempts === 0 || confirm("Restart this session? The same cards are reshuffled and streaks reset. Saved progress is kept.")) {
+      if (s.attempts === 0 || confirm("Restart this session? You'll go through all of the same cards again, including the ones you got. Saved progress is kept.")) {
         startFlash(state.flashShuffle ? shuffle(s.cards) : s.cards);
       }
     });
@@ -1233,7 +1286,7 @@
       <div class="panel">
         <div class="results-score ${complete ? "pass" : "fail"}">${masteredCount} / ${total}</div>
         <div class="results-sub">${complete
-          ? `Every ${deck().noun} answered correctly ${MASTERY_STREAK} times in a row.`
+          ? `You got every ${deck().noun}. They're mastered and won't come up in your next review.`
           : `${deck().unit} mastered before you ended the session (${s.queue.length} still in the queue).`}</div>
         <div class="results-grid three">
           <div class="stat-box"><div class="num">${s.attempts}</div><div class="label">Attempts</div></div>
